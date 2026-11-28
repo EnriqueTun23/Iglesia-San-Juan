@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+
+  <defs>
+    <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b4a24" />
+      <stop offset="55%" stop-color="#14652f" />
+      <stop offset="100%" stop-color="#073a1c" />
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#cover)" />
+  <circle cx="1240" cy="220" r="240" fill="#9dcc7d" opacity="0.16" />
+  <circle cx="1240" cy="220" r="120" fill="#e9f5df" opacity="0.14" />
+  <g fill="#e9f5df" opacity="0.9" transform="translate(180 250)">
+    <rect x="-30" y="240" width="420" height="190" rx="6" />
+    <rect x="-110" y="290" width="86" height="140" rx="4" />
+    <rect x="300" y="290" width="86" height="140" rx="4" />
+    <rect x="-18" y="40" width="96" height="200" rx="6" />
+    <path d="M30 40 L30 4 M14 20 L46 20" stroke="#e9f5df" stroke-width="11" stroke-linecap="round" />
+    <path d="M130 240 L130 176 a28 28 0 0 1 56 0 L186 240 Z" />
+    <path d="M-60 360 L-60 330 a22 22 0 0 1 44 0 L-16 360 Z" />
+  </g>
+  <text x="180" y="140" font-family="Georgia, serif" font-size="52" fill="#e9f5df" letter-spacing="6">
+    OJITA PARROQUITA
+  </text>
+  <text x="180" y="200" font-family="Georgia, serif" font-size="34" fill="#9dcc7d" letter-spacing="3">
+    EDICIÓN DE OCTUBRE 2026
+  </text>
+
+</svg>

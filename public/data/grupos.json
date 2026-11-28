@@ -1,0 +1,80 @@
+[
+  {
+    "id": "g-catequesis-adultos",
+    "slug": "catequesis-de-adultos",
+    "name": "Catequesis de adultos",
+    "category": "Formación",
+    "icon": "graduation",
+    "description": "Preparación para los sacramentos de iniciativa y para seguir creciendo en la fe con un programa modular de cuatro semanas por sacramento.",
+    "audience": "Adultos bautizados de cualquier edad.",
+    "schedule": "Lunes y miércoles, 18:30 h.",
+    "place": "Sala de catequesis",
+    "coordinator": "Equipo de catequesis",
+    "contact": "Inscripciones en la oficina parroquial."
+  },
+  {
+    "id": "g-pastoral-jovenes",
+    "slug": "pastoral-juvenil",
+    "name": "Pastoral juvenil",
+    "category": "Jóvenes",
+    "icon": "zap",
+    "description": "Encuentros, retiros y servicio comunitario para jóvenes que buscan un espacio de fe y convivencia.",
+    "audience": "Jóvenes de 15 a 30 años.",
+    "schedule": "Sábados, 6:00 p. m.",
+    "place": "Salón parroquial",
+    "coordinator": "Coordinación juvenil",
+    "contact": "Se reciben solicitudes por WhatsApp."
+  },
+  {
+    "id": "g-grupo-dones",
+    "slug": "grupo-de-dones",
+    "name": "Grupo de dones",
+    "category": "Liturgia",
+    "icon": "music",
+    "description": "Formación para lectores, músicos, ujieres y monaguillos que sirven en las celebraciones.",
+    "audience": "Fieles que quieren servir en la liturgia.",
+    "schedule": "Primer sábado del mes, 10:00 a. m.",
+    "place": "Capilla",
+    "coordinator": "Coordinación de liturgia",
+    "contact": "Presentación en la sacristía."
+  },
+  {
+    "id": "g-caridad",
+    "slug": "pastoral-de-la-caridad",
+    "name": "Pastoral de la caridad",
+    "category": "Caridad",
+    "icon": "heart",
+    "description": "Acompañamiento a familias y personas que viven situaciones de vulnerabilidad, con recolección de víveres y visitas a domicilio.",
+    "audience": "Voluntarios con vocación de servicio.",
+    "schedule": "Miércoles, 5:00 p. m.",
+    "place": "Sala de juntas",
+    "coordinator": "Pastoral de caridad",
+    "contact": "Coordinación de caridad."
+  },
+  {
+    "id": "g-rosario-mariano",
+    "slug": "grupo-de-oracion",
+    "name": "Grupo de oración",
+    "category": "Oración",
+    "icon": "pray",
+    "description": "Rosario mariano en el atrio seguido de una charla sobre la Palabra de Dios.",
+    "audience": "Todos los feligreses.",
+    "schedule": "Miércoles, 6:00 p. m.",
+    "place": "Atrio del templo",
+    "coordinator": "Equipo de oración",
+    "contact": "No se requiere inscripción."
+  },
+  {
+    "id": "g-familias",
+    "slug": "pastoral-familiar",
+    "name": "Pastoral familiar",
+    "category": "Familias",
+    "icon": "users",
+    "description": "Encuentros para padres de familia que quieren acompañar mejor a sus hijos en el camino de fe.",
+    "audience": "Familias con hijos de 0 a 12 años.",
+    "schedule": "Primer domingo del mes, 9:00 a. m.",
+    "place": "Salón parroquial",
+    "coordinator": "Pastoral familiar",
+    "contact": "Registro en la oficina parroquial."
+  }
+]

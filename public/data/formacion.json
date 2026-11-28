@@ -1,0 +1,56 @@
+[
+  {
+    "id": "f-catecismo",
+    "title": "Catecismo de la Iglesia Católica",
+    "type": "pdf",
+    "description": "Texto completo del Catecismo para consultar temas de fe y moral.",
+    "url": "/descargas/catecismo.pdf",
+    "meta": "PDF · 1,240 páginas",
+    "category": "Doctrina"
+  },
+  {
+    "id": "f-lectura-dia",
+    "title": "Lecturas del día",
+    "type": "link",
+    "description": "Evangelio y lecturas de la misa de cada día, con el calendario litúrgico.",
+    "url": "https://www.vatican.va/content/vatican/es.html",
+    "meta": "Sitio del Vaticano",
+    "category": "Liturgia"
+  },
+  {
+    "id": "f-iglesia-en-mexico",
+    "title": "Iglesia en México",
+    "type": "link",
+    "description": "Noticias y comunicados de la Conference Episcopal Mexicana.",
+    "url": "https://www.catholicamexico.org",
+    "meta": "Sitio institucional",
+    "category": "Actualidad"
+  },
+  {
+    "id": "f-formacion-adultos",
+    "title": "Guía de formación para adultos",
+    "type": "pdf",
+    "description": "Material de apoyo para el módulo de catequesis de adultos de la parroquia.",
+    "url": "/descargas/formacion-adultos.pdf",
+    "meta": "PDF · 48 páginas",
+    "category": "Formación"
+  },
+  {
+    "id": "f-video-misa",
+    "title": "Misa dominical en video",
+    "type": "video",
+    "description": "Transmisión de la misa dominical para quienes no pueden asistir en persona.",
+    "url": "https://www.youtube.com",
+    "meta": "Video · semanal",
+    "category": "Liturgia"
+  },
+  {
+    "id": "f-oracion-noche",
+    "title": "Oración de la noche",
+    "type": "audio",
+    "description": "Meditación guiada para cerrar el día en oración.",
+    "url": "/descargas/oracion-noche.mp3",
+    "meta": "Audio · 12 min",
+    "category": "Oración"
+  }
+]

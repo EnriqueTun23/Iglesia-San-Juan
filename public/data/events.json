@@ -1,0 +1,199 @@
+{
+  "categories": [
+    { "id": "liturgia", "label": "Liturgia y misas", "color": "#2c7c40" },
+    { "id": "formacion", "label": "Formación", "color": "#b98b1f" },
+    { "id": "jovenes", "label": "Jóvenes", "color": "#b4552d" },
+    { "id": "pastoral", "label": "Pastoral y caridad", "color": "#3f6ea5" },
+    { "id": "comunidad", "label": "Comunidad", "color": "#7a5ea8" },
+    { "id": "evento", "label": "Eventos", "color": "#0b4a24" }
+  ],
+  "events": [
+    {
+      "id": "misa-domingo-8",
+      "title": "Misa dominical",
+      "description": "Misa dominical con coro infantil y monaguillos.",
+      "start": "2026-10-04T08:00:00",
+      "end": "2026-10-04T09:30:00",
+      "category": "liturgia",
+      "location": "Templo parroquial",
+      "recurrence": {
+        "frequency": "weekly",
+        "interval": 1,
+        "weekdays": [0],
+        "until": "2027-06-30"
+      }
+    },
+    {
+      "id": "misa-domingo-10",
+      "title": "Misa dominical",
+      "description": "Misa principal con coro parroquial.",
+      "start": "2026-10-04T10:30:00",
+      "end": "2026-10-04T12:00:00",
+      "category": "liturgia",
+      "location": "Templo parroquial",
+      "recurrence": {
+        "frequency": "weekly",
+        "interval": 1,
+        "weekdays": [0],
+        "until": "2027-06-30"
+      }
+    },
+    {
+      "id": "misa-entre-semana",
+      "title": "Misa entre semana",
+      "start": "2026-10-05T18:30:00",
+      "end": "2026-10-05T19:30:00",
+      "category": "liturgia",
+      "location": "Templo parroquial",
+      "recurrence": {
+        "frequency": "weekly",
+        "interval": 1,
+        "weekdays": [1, 2, 3, 4, 5],
+        "until": "2027-06-30"
+      }
+    },
+    {
+      "id": "misa-sabado",
+      "title": "Misa de la tarde",
+      "start": "2026-10-03T17:00:00",
+      "end": "2026-10-03T18:00:00",
+      "category": "liturgia",
+      "location": "Templo parroquial",
+      "recurrence": {
+        "frequency": "weekly",
+        "interval": 1,
+        "weekdays": [6],
+        "until": "2027-06-30"
+      }
+    },
+    {
+      "id": "encuentro-jovenes",
+      "title": "Encuentro de jóvenes",
+      "description": "Una tarde de oración, reflexión y convivencia para jóvenes.",
+      "start": "2026-10-25T18:00:00",
+      "end": "2026-10-25T20:00:00",
+      "category": "jovenes",
+      "location": "Salón parroquial"
+    },
+    {
+      "id": "hora-santa",
+      "title": "Hora Santa y Misa de Corpus Christi",
+      "description": "Adoración eucarística con procesión de la custodia.",
+      "start": "2026-10-15T17:00:00",
+      "end": "2026-10-15T19:30:00",
+      "category": "liturgia",
+      "location": "Templo parroquial"
+    },
+    {
+      "id": "peregrinacion",
+      "title": "Peregrinación parroquial a Oxkutzcab",
+      "description": "Salida a las 7:30 a. m. Regreso por la tarde.",
+      "start": "2026-10-16T07:30:00",
+      "end": "2026-10-16T17:00:00",
+      "category": "evento",
+      "location": "Santuario de la Virgen de la Asunción"
+    },
+    {
+      "id": "platicas-prebautismales",
+      "title": "Pláticas prebautismales",
+      "description": "Preparación para el Bautismo de los niños.",
+      "start": "2026-10-22T18:30:00",
+      "end": "2026-10-22T20:00:00",
+      "category": "formacion",
+      "location": "Sala de catequesis"
+    },
+    {
+      "id": "platicas-prebautismales-2",
+      "title": "Pláticas prebautismales",
+      "description": "Segunda sesión de preparación para el Bautismo.",
+      "start": "2026-10-29T18:30:00",
+      "end": "2026-10-29T20:00:00",
+      "category": "formacion",
+      "location": "Sala de catequesis"
+    },
+    {
+      "id": "semana-seminario",
+      "title": "Semana del Seminario",
+      "description": "Jornadas de formación con seminaristas y jóvenes de la diócesis.",
+      "start": "2026-10-29T09:00:00",
+      "end": "2026-10-30T14:00:00",
+      "category": "formacion",
+      "location": "Templo y salón parroquial"
+    },
+    {
+      "id": "rosario-mariano",
+      "title": "Rosario en el atrio",
+      "description": "Rosario mariano dirigido por el grupo de oración.",
+      "start": "2026-10-07T18:00:00",
+      "end": "2026-10-07T18:45:00",
+      "category": "pastoral",
+      "location": "Atrio del templo",
+      "recurrence": {
+        "frequency": "weekly",
+        "interval": 1,
+        "weekdays": [3],
+        "until": "2027-06-30"
+      }
+    },
+    {
+      "id": "caridad-viveres",
+      "title": "Recepción de víveres",
+      "description": "Entrega de donativos para la campaña de caridad navidena.",
+      "start": "2026-10-20T09:00:00",
+      "end": "2026-10-20T13:00:00",
+      "category": "pastoral",
+      "location": "Oficina parroquial"
+    },
+    {
+      "id": "consejo-parroquial",
+      "title": "Consejo parroquial",
+      "description": "Reunión mensual de la parroquia.",
+      "start": "2026-10-18T17:00:00",
+      "end": "2026-10-18T18:30:00",
+      "category": "comunidad",
+      "location": "Sala de juntas"
+    },
+    {
+      "id": "jornada-de-esus",
+      "title": "Jornada de Adoración Eucarística",
+      "description": "Adoración continua ante el Santísimo Sacramento.",
+      "start": "2026-10-31T08:00:00",
+      "end": "2026-10-31T13:00:00",
+      "category": "liturgia",
+      "location": "Capilla del Santísimo"
+    },
+    {
+      "id": "fiesta-patronal",
+      "title": "Fiesta patronal: San Juan Bautista",
+      "description": "Celebración principal de la parroquia con procesión y feria.",
+      "start": "2026-11-24T10:00:00",
+      "end": "2026-11-24T21:00:00",
+      "category": "evento",
+      "location": "Templo parroquial y plaza central"
+    },
+    {
+      "id": "retiro-parroquial",
+      "title": "Retiro parroquial",
+      "description": "Jornada de silencio y meditación en grupo.",
+      "start": "2026-11-14T08:00:00",
+      "end": "2026-11-14T18:00:00",
+      "category": "pastoral",
+      "location": "Casa de retiro La Guadalupana"
+    },
+    {
+      "id": "taller-oracion",
+      "title": "Taller de oración contemplativa",
+      "description": "Método de oración contemplativa para toda la comunidad.",
+      "start": "2026-11-05T18:30:00",
+      "end": "2026-11-05T20:00:00",
+      "category": "formacion",
+      "location": "Sala de catequesis",
+      "recurrence": {
+        "frequency": "weekly",
+        "interval": 1,
+        "weekdays": [4],
+        "until": "2027-06-30"
+      }
+    }
+  ]
+}

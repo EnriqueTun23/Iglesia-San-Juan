@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a2e1d" />
+      <stop offset="45%" stop-color="#256b45" />
+      <stop offset="78%" stop-color="#f3e9cf" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#14652f" stop-opacity="0.9" />
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f3e9cf" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#f3e9cf" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="temple" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#052a15" />
+      <stop offset="100%" stop-color="#052a15" stop-opacity="0.9" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)" />
+
+  <circle cx="1000" cy="370" r="240" fill="url(#sunGlow)" />
+         <circle cx="1000" cy="370" r="58" fill="#f3e9cf" opacity="0.9" />
+
+  <path d="M0 600 C 220 500, 380 640, 620 550
+           S 1080 460, 1320 540 S 1540 480, 1600 520
+           L1600 900 L0 900 Z" fill="#f3e9cf" opacity="0.4" />
+
+  <path d="M0 700 C 260 620, 480 730, 760 655
+           S 1240 580, 1600 645 L1600 900 L0 900 Z" fill="#14652f" opacity="0.55" />
+
+  <g fill="url(#temple)" transform="translate(760 300)">
+    <rect x="-40" y="300" width="480" height="240" rx="6" />
+    <rect x="-140" y="360" width="100" height="180" rx="4" />
+    <rect x="340" y="360" width="100" height="180" rx="4" />
+    <rect x="-26" y="60" width="112" height="250" rx="6" />
+    <path d="M30 60 L30 18 M12 36 L48 36" stroke="#052a15" stroke-width="12" stroke-linecap="round" />
+    <path d="M-26 60 L30 0 L86 60 Z" />
+    <path d="M30 0 L30 -34 M16 -18 L44 -18" stroke="#052a15" stroke-width="9" stroke-linecap="round" />
+    <path d="M150 300 L150 214 a34 34 0 0 1 68 0 L218 300 Z" />
+    <path d="M262 300 L262 236 a30 30 0 0 1 60 0 L322 300 Z" />
+    <path d="M-90 420 L-90 386 a26 26 0 0 1 52 0 L-38 420 Z" />
+    <path d="M380 420 L380 386 a26 26 0 0 1 52 0 L432 420 Z" />
+  </g>
+
+  <rect width="1600" height="900" fill="#256b45" opacity="0.08" />
+  <rect width="1600" height="900" fill="#052a15" opacity="0.06" />
+
+</svg>

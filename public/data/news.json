@@ -1,0 +1,262 @@
+{
+  "categories": [
+    { "id": "aviso", "label": "Avisos", "description": "Comunicados importantes de la parroquia." },
+    { "id": "evento", "label": "Eventos", "description": "Convocatorias y celebraciones." },
+    { "id": "formacion", "label": "Formación", "description": "Pláticas, catequesis y cursos." },
+    { "id": "jovenes", "label": "Jóvenes", "description": "Actividades de la pastoral juvenil." },
+    { "id": "pastoral", "label": "Pastoral", "description": "Acompañamiento y caridad." },
+    { "id": "comunidad", "label": "Comunidad", "description": "Vida de fe compartida." }
+  ],
+  "items": [
+    {
+      "id": "n-001",
+      "slug": "hora-santa-y-misa-por-corpus-christi",
+      "title": "Hora Santa y Misa por Corpus Christi",
+      "excerpt": "Este viernes nos reunimos para la adoración eucarística en preparación a la solemnidad de Corpus Christi.",
+      "category": "aviso",
+      "date": "2026-10-15T09:00:00",
+      "author": "Párroco",
+      "image": "/img/news-1.svg",
+      "imageAlt": "Adoración eucarística en el templo",
+      "featured": true,
+      "tags": ["eucaristía", "adoración"],
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "La proximidad de la solemnidad de Corpus Christi nos invita a preparar el corazón. El viernes 15 de octubre nos reunimos en el templo para una Hora Santa guiada por el diácono Marcos, seguida de la Misa de Corpus Christi."
+        },
+        {
+          "type": "paragraph",
+          "text": "La Hora Santa comienza a las 5:00 p. m. y la Misa a las 6:30 p. m. Toda la comunidad está invitada, especialmente las familias y los grupos juveniles."
+        },
+        {
+          "type": "callout",
+          "title": "Recomendación",
+          "text": "Trae una vela y tu rosario: al final de la hora santa compartiremos una procesión silenciosa por el atrio."
+        },
+        { "type": "heading", "text": "Programa" },
+        {
+          "type": "list",
+          "style": "number",
+          "items": [
+            "5:00 p. m. — Vía Crucis en el atrio.",
+            "5:30 p. m. — Hora Santa: adoración silenciosa y canto.",
+            "6:15 p. m. — Pañecillo y oración por los enfermos.",
+            "6:30 p. m. — Misa de Corpus Christi.",
+            "7:30 p. m. — Procesión de la custodia por el atrio."
+          ]
+        },
+        { "type": "divider" },
+        {
+          "type": "paragraph",
+          "text": "La procesión de la custodia se realiza por el atrio y termina con la bendición final. Les pedimos llevar veladoras y una toalla para compartir."
+        }
+      ]
+    },
+    {
+      "id": "n-002",
+      "slug": "peregrinacion-parroquial-a-oxkutzcab",
+      "title": "Peregrinación parroquial a Oxkutzcab",
+      "excerpt": "El sábado 16 de octubre nos reunimos en el templo para partir en peregrinación hacia el Santuario de la Virgen de la Asunción.",
+      "category": "evento",
+      "date": "2026-10-16T07:30:00",
+      "author": "Comité de peregrinación",
+      "image": "/img/news-2.svg",
+      "imageAlt": "Peregrinación caminando por el camino real",
+      "tags": ["peregrinación", "virgen"],
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Como cada año, la parroquia asume el compromiso de la peregrinación al Santuario de Nuestra Señora de la Asunción en Oxkutzcab. La salida es a las 7:30 a. m. desde la plaza del templo."
+        },
+        { "type": "heading", "text": "Cómo participar" },
+        {
+          "type": "list",
+          "items": [
+            "Registro en la oficina parroquial hasta el 10 de octubre.",
+            "Cuota de inscripción: 60 pesos por persona.",
+            "Trae agua, bloqueador y calzado cómodo.",
+            "El transporte se hire desde el templo."
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Misa de envío",
+          "text": "La misa de envío se celebra el viernes 15 de octubre, al terminar de la Hora Santa."
+        }
+      ]
+    },
+    {
+      "id": "n-003",
+      "slug": "platicas-prebautismales",
+      "title": "Pláticas prebautismales",
+      "excerpt": "Inician las pláticas de preparación para el Bautismo de los niños que se celebrarán en noviembre.",
+      "category": "formacion",
+      "date": "2026-10-22T18:00:00",
+      "author": "Equipo de pastoral familiar",
+      "image": "/img/news-3.svg",
+      "imageAlt": "Familia reunida en una plática",
+      "tags": ["bautismo", "familia"],
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Las pláticas prebautismales son el espacio de preparación para las familias que solicitan el sacramento del Bautismo. Se realizan el jueves 22 y el jueves 29 de octubre, a las 6:30 p. m., en la sala de catequesis."
+        },
+        {
+          "type": "list",
+          "style": "number",
+          "items": [
+            "Primera plática: qué es el Bautismo y cómo lo vive la comunidad.",
+            "Segunda plática: el camino de fe de los padres y padrinos.",
+            "Entrega de la hoja de requisitos y fecha de bautismo."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Los padrinos deben presentar una carta de su parroquia de bautismo y su comprobante de identidad."
+        }
+      ]
+    },
+    {
+      "id": "n-004",
+      "slug": "semana-del-seminario",
+      "title": "Semana del Seminario",
+      "excerpt": "Los días 29 y 30 de octubre nuestra parroquia es sede de la semana de formación del seminario diocesano.",
+      "category": "jovenes",
+      "date": "2026-10-29T09:00:00",
+      "author": "Pastoral juvenil",
+      "image": "/img/news-4.svg",
+      "imageAlt": "Jóvenes en un encuentro de formación",
+      "tags": ["seminario", "vocaciones"],
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "La parroquia de San Juan Bautista será sede de la Semana del Seminario Diocesano. Durante estos dos días habrá pláticas, testimonios y momentos de oración por las vocaciones."
+        },
+        { "type": "heading", "text": "Programa" },
+        {
+          "type": "list",
+          "style": "bullet",
+          "items": [
+            "Jueves 29: apertura con «Sirvamos con alegría», testimonios de seminaristas y mesas redondas.",
+            "Viernes 30: jornada de oración, talleres y conferencias de jóvenes por la tarde.",
+            "Misa de cierre a las 11:00 a. m. del sábado 31."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "La jornada termina con una misa y un encuentro de pastoral juvenil por la tarde. Están todos invitados."
+        }
+      ]
+    },
+    {
+      "id": "n-005",
+      "slug": "nueva-coleccion-de-la-ojita-parroquita",
+      "title": "Nueva colección de la Ojita Parroquita",
+      "excerpt": "Ya está disponible la edición de octubre con los archivos de la comunidad y el calendario del próximo trimestre.",
+      "category": "comunidad",
+      "date": "2026-10-05T10:00:00",
+      "author": "Redacción",
+      "image": "/img/news-5.svg",
+      "imageAlt": "Revista Ojita Parroquita sobre una mesa",
+      "tags": ["revista", "comunidad"],
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "La Ojita Parroquita llega con su edición de octubre. Este mes dedicamos nuestro espacio a los 120 años de la parroquia y a los nuevos grupos que se forman en la comunidad."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Editorial: una comunidad que celebra sus 120 años.",
+            "Testimonios: tres familias que llegaron hace 20 años.",
+            "Agenda: actividades de octubre y noviembre.",
+            "Recetas: pan de muerto tradicional de Yucatán."
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "¿Quieres el PDF?",
+          "text": "Escribe a parroquiasanjuan.tekax@gmail.com con el asunto «Solicitud de Ojita Parroquita» y te lo enviamos por correo."
+        }
+      ]
+    },
+    {
+      "id": "n-006",
+      "slug": "campana-de-caridad-navidena",
+      "title": "Campaña de caridad navidena",
+      "excerpt": "La pastoral de la caridad recibe donativos en especie y en efectivo para las familias de la parroquia.",
+      "category": "pastoral",
+      "date": "2026-10-02T09:00:00",
+      "author": "Pastoral de la caridad",
+      "image": "/img/news-6.svg",
+      "imageAlt": "Cajas de víveres en la parroquia",
+      "tags": ["caridad", "navidad"],
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Como cada año, la pastoral de la caridad organiza la campaña de víveres para las familias que solicitarán apoyo en diciembre. La meta es atender a 180 familias de la parroquia."
+        },
+        { "type": "heading", "text": "Lista de víveres sugerida" },
+        {
+          "type": "list",
+          "items": [
+            "Aceite, arroz, azúcar, leche y pan integral.",
+            "Refrescos embotellados y agua purificada.",
+            "Jabón de baño, pasta de dientes y champú.",
+            "Ropa de temporada en buen estado para niños y adultos."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Puedes dejar tus víveres en la oficina parroquial de lunes a viernes en horario de oficina, o bien coordinar la entrega con el equipo de caridad."
+        }
+      ]
+    },
+    {
+      "id": "n-007",
+      "slug": "nueva-ruta-de-la-catequesis",
+      "title": "Nueva ruta de la catequesis",
+      "excerpt": "La catequesis de adultos cambia a formato modular para acompañar mejor a quienes se preparan para los sacramentos.",
+      "category": "formacion",
+      "date": "2026-09-28T17:00:00",
+      "author": "Equipo de catequesis",
+      "image": "/img/news-3.svg",
+      "imageAlt": "Grupo pequeño reunida en la sala de catequesis",
+      "tags": ["catequesis", "adultos"],
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "A partir de noviembre la catequesis de adultos se presenta en módulos de cuatro semanas, uno por sacramento. Cada módulo incluye una sesión semanal de dos horas, material de estudio y una entrevista personal con el equipo."
+        },
+        {
+          "type": "paragraph",
+          "text": "Las inscripciones permanecen abiertas los lunes y miércoles por la tarde, en la sala de catequesis."
+        }
+      ]
+    },
+    {
+      "id": "n-008",
+      "slug": "encuentro-de-catequistas-de-la-diocesis",
+      "title": "Encuentro de catequistas de la diócesis",
+      "excerpt": "Nuestros catequistas compartieron experiencias y materiales para el nuevo año litúrgico.",
+      "category": "comunidad",
+      "date": "2026-09-20T10:00:00",
+      "author": "Coordinación de pastoral",
+      "image": "/img/news-4.svg",
+      "imageAlt": "Catequistas reunidos en mesas redondas",
+      "tags": ["catequesis", "diocesis"],
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Los catequistas de la parroquia participaron en el encuentro diocesal, con el tema «Servir con alegría». Se compartieron materiales para el Adviento y se presentaron nuevas propuestas para el acompañamiento de familias."
+        },
+        {
+          "type": "quote",
+          "text": "Catequizar es acompañar; acompañar es salir de uno mismo para encontrar al hermano.",
+          "author": "Director del seminario diocesano"
+        }
+      ]
+    }
+  ]
+}

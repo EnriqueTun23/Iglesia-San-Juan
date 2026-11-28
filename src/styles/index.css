@@ -1,0 +1,238 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   Design tokens
+   Toda la paleta vive aquí. Cambia un valor y el sitio entero se actualiza.
+   ========================================================================== */
+@theme {
+  /* Verde litúrgico */
+  --color-brand-950: #042314;
+  --color-brand-900: #073a1c;
+  --color-brand-800: #0b4a24;
+  --color-brand-700: #14652f;
+  --color-brand-600: #2c7c40;
+  --color-brand-500: #4a8f52;
+  --color-brand-400: #6fae63;
+  --color-brand-300: #9dcc7d;
+  --color-brand-200: #c3e2ac;
+  --color-brand-100: #e9f5df;
+  --color-brand-50: #f4faf0;
+
+  /* Tinta sobre fondo crema */
+  --color-ink: #17231b;
+  --color-ink-soft: #43503f;
+  --color-ink-muted: #5b655d;
+  --color-ink-faint: #6b756d;
+
+  /* Superficies */
+  --color-cream: #fafaf6;
+  --color-cream-deep: #f2f2ea;
+  --color-surface: #ffffff;
+  --color-line: #e4e7de;
+  --color-line-strong: #cfd6c8;
+
+  /* Acentos */
+  --color-gold: #8a6410;
+  --color-gold-soft: #f6ecd2;
+  --color-terracotta: #a94e28;
+  --color-terracotta-soft: #f8e4da;
+
+  /* Tipografía */
+  --font-display: 'Playfair Display', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Noto Sans Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Radios */
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+
+  /* Sombras suaves */
+  --shadow-soft: 0 1px 2px rgb(23 35 27 / 0.04), 0 8px 24px -12px rgb(7 58 28 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(23 35 27 / 0.05), 0 18px 40px -18px rgb(7 58 28 / 0.28);
+
+  /* Transiciones */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-200);
+    color: var(--color-brand-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Utilidades propias
+   ========================================================================== */
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 78rem;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+
+  @media (width >= 80rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-brand-600);
+}
+
+@utility surface-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Componentes de bajo nivel
+   ========================================================================== */
+@layer components {
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0 1px;
+    transition: background-size 0.3s var(--ease-out-soft);
+
+    &:hover,
+    &:focus-visible {
+      background-size: 100% 1px;
+    }
+  }
+
+  .divider-ornament {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-brand-300);
+  }
+
+  .divider-ornament::before,
+  .divider-ornament::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
+  }
+}
+
+/* ==========================================================================
+   Animaciones
+   ========================================================================== */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ken-burns {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+
+.animate-reveal {
+  animation: reveal-up 0.7s var(--ease-out-soft) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease both;
+}

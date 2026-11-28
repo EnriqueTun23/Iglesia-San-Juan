@@ -1,0 +1,136 @@
+[
+  {
+    "id": "s-bautismo",
+    "slug": "bautismo",
+    "name": "Bautismo",
+    "tagline": "El puerta de entrada a la vida cristiana",
+    "icon": "droplets",
+    "description": "El Bautismo es el primer sacramento por el que nacemos de nuevo en Cristo. Celebramos el bautismo de los niños menores de siete años el segundo y cuarto sábado de cada mes.",
+    "audience": "Niños menores de 7 años y sus padrinos.",
+    "requirements": [
+      "Los padres deben estar bautizados y, si están casados, tener el matrimonio celebrado en la parroquia.",
+      "Presentar copia del acta de nacimiento del niño.",
+      "Copia de identificación oficial de los padres y padrinos.",
+      "Carta de bautismo de los padrinos, emitida por su parroquia.",
+      "Curso prebautismal obligatorio para los padres."
+    ],
+    "documents": [
+      "Acta de nacimiento original y copia.",
+      "Identificación oficial de padres y padrinos.",
+      "Carta de bautismo de los padrinos.",
+      "Certificado de matrimonio eclesial o constancia de solteros."
+    ],
+    "steps": [
+      { "title": "1. Pláticas prebautismales", "description": "Dos sesiones de una hora, los jueves, en la sala de catequesis." },
+      { "title": "2. Registro y documentos", "description": "Entrega de la hoja de requisitos en la oficina parroquial." },
+      { "title": "3. Ofrenda", "description": "Una ofrenda por familia para la preparación de la celebración." },
+      { "title": "4. Celebración", "description": "Sábados a las 11:00 a. m. en el templo parroquial." }
+    ],
+    "duration": "El proceso completo toma alrededor de seis semanas.",
+    "fee": "Ofrenda sugerida: 500 pesos.",
+    "contact": "Oficina parroquial, lunes a viernes de 9:00 a. m. a 1:00 p. m."
+  },
+  {
+    "id": "s-confirmacion",
+    "slug": "confirmacion",
+    "name": "Confirmación",
+    "tagline": "El don del Espíritu Santo",
+    "icon": "flame",
+    "description": "En la Confirmación los bautizados reciben el don del Espíritu Santo y dan testimonio público de su fe, asumiendo el compromiso de ser testigos de Cristo.",
+    "audience": "Jóvenes a partir de 12 años y adultos que no han recibido este sacramento.",
+    "requirements": [
+      "Tener el sacramento del Bautismo confirmado.",
+      "Haber terminado la catequesis de adultos o el programa de preparación.",
+      "Presentar copia de identificación oficial.",
+      "Participar en el retiro de Confirmación."
+    ],
+    "documents": [
+      "Carta de bautismo con nota de Confirmación, si la tiene.",
+      "Identificación oficial.",
+      "Comprobante de catequesis y retiro."
+    ],
+    "steps": [
+      { "title": "1. Catequesis", "description": "Un módulo de ocho semanas con dos sesiones semanales." },
+      { "title": "2. Retiro", "description": "Jornada de silencio y reflexión en la casa de retiro." },
+      { "title": "3. Colocación de manos", "description": "Celebración en el templo con el sacerdote y los padrinos de bautismo." }
+    ],
+    "duration": "Aproximadamente tres meses de preparación.",
+    "fee": "Ofrenda sugerida: 400 pesos.",
+    "contact": "Coordinación de catequesis, lunes y miércoles por la tarde."
+  },
+  {
+    "id": "s-eucaristia",
+    "slug": "eucaristia",
+    "name": "Eucaristía",
+    "tagline": "El centro de la vida parroquial",
+    "icon": "wheat",
+    "description": "La Eucaristía es la fuente y el culmen de toda la vida cristiana. Si estás bautizado y no has recibido la primera comunión, la parroquia te acompaña en el proceso.",
+    "audience": "Católicos bautizados que se preparan para su primera comunión.",
+    "requirements": [
+      "Estar bautizado.",
+      "Tener al menos 12 años o haber recibido la Confirmación.",
+      "Asistir al menos al 60 por ciento de las sesiones.",
+      "Participar en el retiro de Eucaristía."
+    ],
+    "documents": ["Carta de bautismo.", "Identificación oficial."],
+    "steps": [
+      { "title": "1. Inscripción", "description": "Registro en la oficina parroquial durante el mes de septiembre." },
+      { "title": "2. Preparación", "description": "Seis sesiones más un retiro de un día." },
+      { "title": "3. Primera comunión", "description": "Celebración el primer sábado de diciembre." }
+    ],
+    "duration": "Tres meses de preparación.",
+    "fee": "Ofrenda sugerida: 300 pesos.",
+    "contact": "Departamento de catequesis infantil, de martes a jueves por la tarde."
+  },
+  {
+    "id": "s-matrimonio",
+    "slug": "matrimonio",
+    "name": "Matrimonio",
+    "tagline": "Unirse en el amor de Dios",
+    "icon": "rings",
+    "description": "El Matrimonio es el sacramento que une a dos personas en un compromiso de amor y fidelidad. Ofrecemos acompañamiento prematrimonial para parejas que desean casarse por el rito católico.",
+    "audience": "Parejas que desean casarse por el rito católico.",
+    "requirements": [
+      "Ser bautizados los dos contrayentes.",
+      "Cursillo prematrimonial completo, con duración de seis meses.",
+      "Consentimiento de los padres si son menores de 18 años.",
+      "No tener impedimento canónico para el matrimonio."
+    ],
+    "documents": [
+      "Actas de nacimiento de ambos contrayentes.",
+      "Identificación oficial con fotografía.",
+      "Certificado de bautismo.",
+      "Constancia de soltería o de matrimonio, según el caso."
+    ],
+    "steps": [
+      { "title": "1. Entrevista", "description": "Primera charla con el sacerdote para conocer su historia." },
+      { "title": "2. Cursillo prematrimonial", "description": "Encuentros mensuales durante seis meses, con parejas de la parroquia." },
+      { "title": "3. Trámites", "description": "Aviso matrimonial y pago de la ofrenda en la oficina." },
+      { "title": "4. Celebración", "description": "Boda en el templo parroquial, de lunes a sábado." }
+    ],
+    "duration": "Seis meses de cursillo más la preparación de la fecha.",
+    "fee": "Ofrenda sugerida: 2,500 pesos.",
+    "contact": "Oficina parroquial, con cita previa."
+  },
+  {
+    "id": "s-uncion-enfermos",
+    "slug": "uncion-de-los-enfermos",
+    "name": "Unción de los enfermos",
+    "tagline": "Cuidar y acompañar en la enfermedad",
+    "icon": "hand-heart",
+    "description": "La Unción de los enfermos administra el sacramento de la healing y acompaña a quienes atraviesan una enfermedad o una situación de fragilidad.",
+    "audience": "Personas enfermas, mayores o que necesiten acompañamiento espiritual.",
+    "requirements": [
+      "Avisar previamente desde la oficina parroquial.",
+      "Tener el Bautismo y, de ser posible, la Confirmación."
+    ],
+    "documents": ["Datos del creativo y un número de contacto familiar."],
+    "steps": [
+      { "title": "1. Solicitud", "description": "Llamada a la oficina o mensaje por WhatsApp con nombre y dirección." },
+      { "title": "2. Visita", "description": "El sacerdote visita el domicilio o el hospital en la fecha acordada." }
+    ],
+    "duration": "La visita se agenda según disponibilidad.",
+    "fee": "Sin costo.",
+    "contact": "Oficina parroquial, de lunes a viernes en horario de oficina."
+  }
+]

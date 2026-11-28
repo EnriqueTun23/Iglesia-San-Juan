@@ -1,0 +1,6 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+
+# Cuando tengas el dominio final, agrega la URL absoluta del sitemap:
+# Sitemap: https://tu-dominio.example/sitemap.xml

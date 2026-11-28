@@ -1,0 +1,92 @@
+{
+  "eyebrow": "Apoya nuestra misión",
+  "title": "Tu apoyo hace posible nuestra misión",
+  "body": "Cada ofrenda se transforma en algo concreto: una vela encendida, un Santísimo Sacramento bien cuidado, un víver entregado a una familia, una buena formación para un catequista. Te contamos con total transparencia a dónde va tu ayuda.",
+  "methods": [
+    {
+      "id": "m-ofrenda",
+      "title": "Ofrenda dominical",
+      "description": "La ofrenda del domingo sostiene los gastos diarios del templo: luz, agua, limpieza y víveres.",
+      "icon": "wallet",
+      "details": [
+        { "label": "Recibo fiscal", "value": "Disponible para personas morales" },
+        { "label": "Entrega", "value": "Al terminar cada misa dominical" }
+      ]
+    },
+    {
+      "id": "m-transferencia",
+      "title": "Transferencia bancaria",
+      "description": "Para ofrendas mensuales o para el sostenimiento de nuestra comunidad.",
+      "icon": "banknote",
+      "details": [
+        { "label": "Banco", "value": "Banco del Sureste" },
+        { "label": "Cuenta", "value": "0000 1234 5678 9012" },
+        { "label": "Clave", "value": "SJB 990 110 TEKAX" }
+      ]
+    },
+    {
+      "id": "m-viveres",
+      "title": "Donativos en especie",
+      "description": "Víveres y ropa para la campaña de caridad navidena y de Semana Santa.",
+      "icon": "package",
+      "details": [
+        { "label": "Dónde", "value": "Oficina parroquial" },
+        { "label": "Horario", "value": "Lunes a viernes, 9:00 a. m. a 1:00 p. m." }
+      ]
+    },
+    {
+      "id": "m-voluntariado",
+      "title": "Voluntariado",
+      "description": "Tu tiempo también es una ofrenda. La parroquia siempre necesita manos.",
+      "icon": "hand-heart",
+      "details": [
+        { "label": "Contacto", "value": "pastoraldecaridad@ejemplo.mx" },
+        { "label": "Áreas", "value": "Liturgia, formación, caridad y mantenimiento" }
+      ]
+    }
+  ],
+  "transparency": [
+    {
+      "id": "t-1",
+      "title": "Cuenta pública",
+      "description": "Publicamos el informe de ingresos y gastos de cada trimestre en el Boletín Ojita Parroquita y en la oficina."
+    },
+    {
+      "id": "t-2",
+      "title": "Rectoría y administración",
+      "description": "Todo donativo pasa por la administración parroquial y se registra con comprobantes."
+    },
+    {
+      "id": "t-3",
+      "title": "Prioridades",
+      "description": "Mantenimiento del templo, formación de catequistas, asistencia a Familias y asume de víveres."
+    }
+  ],
+  "faq": [
+    {
+      "id": "q-1",
+      "question": "¿Puedo obtener un recibo fiscal?",
+      "answer": "Sí. Solicítalo en la oficina parroquial indicando tu nombre, régimen fiscal y uso de CFDI. Emitimos recibos dentro de los primeros diez días de cada mes."
+    },
+    {
+      "id": "q-2",
+      "question": "¿La ofrenda es obligatoria?",
+      "answer": "La ofrenda es una expresión libre de la fe y la gratitud. La parroquia nunca condiciona un sacramento ni un servicio a una donación."
+    },
+    {
+      "id": "q-3",
+      "question": "¿Cómo sé que mi ofrenda se usa bien?",
+      "answer": "Los informes de transparencia seitized en cada edición de la Ojita Parroquita y puedes pedir el detalle de cualquier rubro en la oficina."
+    },
+    {
+      "id": "q-4",
+      "question": "¿Puedo ofrecer una ofrenda en memoria de alguien?",
+      "answer": "Sí. Es una manera especial de acompañar a nuestros seres queridos. Comunícalo en la oficina y lo anunciaremos en la misa siguiente."
+    }
+  ],
+  "contact": [
+    { "label": "Oficina parroquial", "value": "Lunes a viernes, 9:00 a. m. a 1:00 p. m." },
+    { "label": "Correo", "value": "parroquiasanjuan.tekax@gmail.com", "href": "mailto:parroquiasanjuan.tekax@gmail.com" },
+    { "label": "Teléfono", "value": "(997) 123 4567", "href": "tel:+529971234567" }
+  ]
+}

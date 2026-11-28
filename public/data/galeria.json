@@ -1,0 +1,66 @@
+[
+  {
+    "id": "g1",
+    "src": "/img/galeria-1.svg",
+    "alt": "Fachada del templo parroquial al atardecer",
+    "caption": "Fachada principal al atardecer",
+    "date": "2026-10-12",
+    "category": "Templo"
+  },
+  {
+    "id": "g2",
+    "src": "/img/galeria-2.svg",
+    "alt": "Celebración de la Hora Santa",
+    "caption": "Hora Santa con los monaguillos",
+    "date": "2026-10-15",
+    "category": "Celebraciones"
+  },
+  {
+    "id": "g3",
+    "src": "/img/galeria-3.svg",
+    "alt": "Reunión del grupo de jóvenes",
+    "caption": "Encuentro de la pastoral juvenil",
+    "date": "2026-10-25",
+    "category": "Grupos"
+  },
+  {
+    "id": "g4",
+    "src": "/img/galeria-4.svg",
+    "alt": "Caja de víveres para la campaña de caridad",
+    "caption": "Campaña de caridad navidena",
+    "date": "2026-10-20",
+    "category": "Caridad"
+  },
+  {
+    "id": "g5",
+    "src": "/img/galeria-5.svg",
+    "alt": "Campanario de la parroquia durante la noche",
+    "caption": "Campanario en la noche",
+    "date": "2026-09-28",
+    "category": "Templo"
+  },
+  {
+    "id": "g6",
+    "src": "/img/galeria-6.svg",
+    "alt": "Reunión de catequesis en la sala parroquial",
+    "caption": "Sesión de catequesis de adultos",
+    "date": "2026-09-24",
+    "category": "Formación"
+  },
+  {
+    "id": "g7",
+    "src": "/img/galeria-1.svg",
+    "alt": "Procesión de Corpus Christi",
+    "caption": "Procesión de Corpus Christi",
+    "date": "2026-06-19",
+    "category": "Celebraciones"
+  },
+  {
+    "id": "g8",
+    "src": "/img/galeria-3.svg",
+    "alt": "Jornada de caridad con familias de la parroquia",
+    "caption": "Visita a domicilio de la pastoral de caridad",
+    "date": "2026-08-08",
+    "category": "Caridad"
+  }
+]

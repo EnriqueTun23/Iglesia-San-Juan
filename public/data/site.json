@@ -1,0 +1,98 @@
+{
+  "name": "Parroquia San Juan Bautista",
+  "shortName": "San Juan Bautista",
+  "tagline": "Con San Juan Bautista, anunciemos juntos a Cristo.",
+  "location": "Tekax, Yucatán",
+  "logo": {
+    "mark": "/img/logo-mark.svg",
+    "wordmark": "PARROQUIA\nSAN JUAN BAUTISTA\nTEKAX, YUCATÁN"
+  },
+  "nav": [
+    { "label": "Inicio", "to": "/" },
+    { "label": "Nuestra parroquia", "to": "/#comunidad" },
+    { "label": "Calendario", "to": "/calendario" },
+    { "label": "Noticias", "to": "/noticias" },
+    { "label": "Vida parroquial", "to": "/vida-parroquial" },
+    { "label": "Contacto", "to": "/#contacto" }
+  ],
+  "footerNav": [
+    {
+      "title": "Explora",
+      "links": [
+        { "label": "Inicio", "to": "/" },
+        { "label": "Noticias y avisos", "to": "/noticias" },
+        { "label": "Calendario", "to": "/calendario" },
+        { "label": "Sacramentos", "to": "/vida-parroquial/sacramentos" },
+        { "label": "Grupos y pastorales", "to": "/vida-parroquial/grupos-y-pastorales" },
+        { "label": "Formación en la fe", "to": "/vida-parroquial/formacion-en-la-fe" }
+      ]
+    },
+    {
+      "title": "Vida parroquial",
+      "links": [
+        { "label": "Galería parroquial", "to": "/vida-parroquial/galeria-parroquial" },
+        { "label": "Apoya nuestra misión", "to": "/vida-parroquial/apoya-nuestra-mision" },
+        { "label": "Boletín Ojita Parroquita", "to": "/#revista" }
+      ]
+    }
+  ],
+  "contact": {
+    "phone": "+529971234567",
+    "phoneDisplay": "(997) 123 4567",
+    "whatsapp": "529971234567",
+    "email": "parroquiasanjuan.tekax@gmail.com",
+    "address": {
+      "street": "Calle principal s/n, Centro",
+      "city": "Tekax",
+      "state": "Yucatán",
+      "postalCode": "97790",
+      "country": "México",
+      "mapUrl": "https://maps.google.com/?q=Tekax+Yucatan"
+    }
+  },
+  "officeHours": [
+    {
+      "label": "Lunes a viernes",
+      "hours": ["9:00 a.m. - 1:00 p.m.", "4:00 p.m. - 7:00 p.m."]
+    },
+    { "label": "Sábado", "hours": ["9:00 a.m. - 1:00 p.m."] },
+    { "label": "Domingo", "hours": ["Cerrado"], "note": " excepto en horario de misas" }
+  ],
+  "masses": [
+    {
+      "id": "misa-domingo-8",
+      "label": "Misa dominical",
+      "days": "Domingos",
+      "time": "8:00 a.m.",
+      "note": "Misa familiar con children's choir"
+    },
+    {
+      "id": "misa-domingo-10",
+      "label": "Misa dominical",
+      "days": "Domingos",
+      "time": "10:30 a.m.",
+      "note": "Misa principal con coro parroquial"
+    },
+    {
+      "id": "misa-entrada-semana",
+      "label": "Misa entre semana",
+      "days": "Lunes a viernes",
+      "time": "6:30 p.m."
+    },
+    {
+      "id": "misa-texto",
+      "label": "Misa de la tarde",
+      "days": "Sábados",
+      "time": "5:00 p.m."
+    }
+  ],
+  "social": [
+    { "label": "Facebook", "href": "https://facebook.com", "icon": "facebook" },
+    { "label": "Instagram", "href": "https://instagram.com", "icon": "instagram" },
+    { "label": "YouTube", "href": "https://youtube.com", "icon": "youtube" },
+    { "label": "WhatsApp", "href": "https://wa.me/529971234567", "icon": "whatsapp" }
+  ],
+  "copyright": "Parroquia San Juan Bautista, Tekax",
+  "footerNote": "Sitio informativo de la comunidad parroquial.",
+  "emergencyNote": "En caso de urgencia pastoral favor de llamar al sacristán."
+}
