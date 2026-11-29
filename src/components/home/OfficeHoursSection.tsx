@@ -15,7 +15,7 @@ export function OfficeHoursSection({
   magazine: MagazinePromo
 }) {
   return (
-    <Section tone="soft">
+    <Section id="horarios" tone="soft" className="scroll-mt-24">
       <Container>
         <div className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
           {/* Horarios */}
@@ -62,7 +62,7 @@ export function OfficeHoursSection({
 
           {/* Revista */}
           <Reveal delay={120}>
-            <div className="image-zoom relative h-full overflow-hidden rounded-3xl bg-brand-900 shadow-lift">
+            <div id="revista" className="image-zoom relative h-full scroll-mt-24 overflow-hidden rounded-3xl bg-brand-900 shadow-lift">
               <img
                 src={magazine.image}
                 alt={magazine.imageAlt}

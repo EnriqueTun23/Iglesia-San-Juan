@@ -11,7 +11,7 @@ export function CommunitySection({ data }: { data: CommunitySectionData }) {
     <Section id={data.id}>
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <Reveal className="relative order-2 lg:order-1">
+          <Reveal className="order-2 lg:order-1">
             <div className="image-zoom overflow-hidden rounded-3xl shadow-lift">
               <img
                 src={data.image}
@@ -19,10 +19,6 @@ export function CommunitySection({ data }: { data: CommunitySectionData }) {
                 className="aspect-4/3 w-full object-cover"
                 loading="lazy"
               />
-            </div>
-            <div className="absolute -right-4 -bottom-6 hidden rounded-2xl border border-line bg-surface px-6 py-4 shadow-lift sm:block">
-              <span className="font-display text-3xl font-bold text-brand-800">120</span>
-              <span className="ml-2 text-sm text-ink-muted">años de historia</span>
             </div>
           </Reveal>
 
@@ -48,6 +44,21 @@ export function CommunitySection({ data }: { data: CommunitySectionData }) {
             </div>
           </Reveal>
         </div>
+
+        {data.stats?.length ? (
+          <Reveal delay={180}>
+            <div className="mt-14 grid grid-cols-2 gap-6 rounded-3xl border border-line bg-surface px-6 py-8 sm:grid-cols-4 sm:px-10">
+              {data.stats.map((stat) => (
+                <div key={stat.label} className="text-center">
+                  <p className="font-display text-3xl font-bold text-brand-800 md:text-4xl">
+                    {stat.value}
+                  </p>
+                  <p className="mt-1 text-sm text-ink-muted">{stat.label}</p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        ) : null}
       </Container>
     </Section>
   )

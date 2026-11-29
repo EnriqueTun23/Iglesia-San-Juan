@@ -125,6 +125,7 @@ export interface CommunitySection {
   image: string
   imageAlt: string
   cta: { label: string; to: string }
+  stats?: { value: string; label: string }[]
 }
 
 export interface FeatureCard {

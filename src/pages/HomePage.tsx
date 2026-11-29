@@ -1,11 +1,15 @@
 import { CalendarPreview } from '@/components/home/CalendarPreview'
 import { CommunitySection } from '@/components/home/CommunitySection'
+import { ContactSection } from '@/components/home/ContactSection'
 import { CtaSection, ReflectionSection } from '@/components/home/ReflectionSection'
 import { FeatureGrid } from '@/components/home/FeatureGrid'
+import { GalleryPreview } from '@/components/home/GalleryPreview'
 import { Hero } from '@/components/home/Hero'
+import { MassTimes } from '@/components/home/MassTimes'
 import { NewsPreview } from '@/components/home/NewsPreview'
 import { OfficeHoursSection } from '@/components/home/OfficeHoursSection'
 import { QuickAccess } from '@/components/home/QuickAccess'
+import { SupportCta } from '@/components/home/SupportCta'
 import { Container, Section, SectionHeading } from '@/components/ui/Layout'
 import { Icon } from '@/components/ui/Icon'
 import { LoadingBlock } from '@/components/ui/States'
@@ -44,19 +48,25 @@ export function HomePage() {
       <Hero slides={home.hero} />
       <QuickAccess items={home.quickAccess} />
 
+      <MassTimes masses={site?.masses ?? []} />
+
       <CommunitySection data={home.community} />
 
       <OfficeHoursSection hours={site?.officeHours ?? []} magazine={home.magazine} />
 
       <FeatureGrid
         items={home.highlights}
-        eyebrow="Vida parroquial"
+        eyebrow="Explora"
         title="Encuentra tu lugar en la comunidad"
       />
 
       <CalendarPreview />
 
-      <Section tone="white">
+      <ReflectionSection data={home.reflection} />
+
+      <GalleryPreview />
+
+      <Section tone="soft">
         <Container>
           <SectionHeading
             eyebrow={home.parishLife.eyebrow}
@@ -84,9 +94,11 @@ export function HomePage() {
 
       <NewsPreview />
 
-      <ReflectionSection data={home.reflection} />
+      <SupportCta />
 
       <CtaSection data={home.cta} />
+
+      {site ? <ContactSection site={site} /> : null}
     </>
   )
 }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink } from 'react-router'
+import { Link, useLocation } from 'react-router'
 
 import { Icon } from '@/components/ui/Icon'
 import { useSite } from '@/features/site/useSite'
@@ -12,6 +12,7 @@ export function SiteHeader() {
   const toggleMobileMenu = useUiStore((state) => state.toggleMobileMenu)
   const closeMobileMenu = useUiStore((state) => state.closeMobileMenu)
   const [scrolled, setScrolled] = useState(false)
+  const location = useLocation()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -30,31 +31,55 @@ export function SiteHeader() {
   const nav = site?.nav ?? []
   const wordmark = site?.logo.wordmark.split('\n') ?? ['PARROQUIA', 'SAN JUAN BAUTISTA']
 
+  /** Un solo enlace activo a la vez: compara ruta y, si aplica, el ancla (#). */
+  const isNavItemActive = (to: string) => {
+    const [path, hash] = to.split('#')
+    const normalizedPath = path || '/'
+    if (hash) return location.pathname === normalizedPath && location.hash === `#${hash}`
+    if (normalizedPath === '/') return location.pathname === '/' && !location.hash
+    return location.pathname === normalizedPath || location.pathname.startsWith(`${normalizedPath}/`)
+  }
+
   return (
     <header
       className={cn(
         'sticky top-0 z-50 border-b transition-all duration-300',
         scrolled
-          ? 'border-line bg-cream/92 shadow-[0_1px_0_0_var(--color-line)] backdrop-blur-lg'
-          : 'border-transparent bg-cream',
+          ? 'border-line bg-cream/92 shadow-soft backdrop-blur-lg'
+          : 'border-transparent bg-brand-950',
       )}
     >      <div className="container-page flex h-18 items-center justify-between gap-6">
         <Link to="/" className="flex items-center gap-3">
           <img
             src={site?.logo.mark ?? '/img/logo-mark.svg'}
             alt=""
-            className="size-9 shrink-0"
+            className={cn('size-9 shrink-0 transition-[filter] duration-300', !scrolled && 'invert')}
             width={36}
             height={36}
           />
           <span className="flex flex-col leading-none">
-            <span className="text-[0.6rem] font-semibold tracking-[0.32em] text-brand-600 uppercase">
+            <span
+              className={cn(
+                'text-[0.6rem] font-semibold tracking-[0.32em] uppercase transition-colors duration-300',
+                scrolled ? 'text-brand-600' : 'text-brand-300',
+              )}
+            >
               {wordmark[0]}
             </span>
-            <span className="font-display text-[0.95rem] font-bold tracking-wide whitespace-nowrap text-brand-900 sm:text-base md:text-lg">
+            <span
+              className={cn(
+                'font-display text-[0.95rem] font-bold tracking-wide whitespace-nowrap transition-colors duration-300 sm:text-base md:text-lg',
+                scrolled ? 'text-brand-900' : 'text-brand-50',
+              )}
+            >
               {wordmark[1] ?? 'SAN JUAN BAUTISTA'}
             </span>
-            <span className="mt-1 hidden text-[0.6rem] font-medium tracking-[0.28em] text-ink-muted uppercase sm:block">
+            <span
+              className={cn(
+                'mt-1 hidden text-[0.6rem] font-medium tracking-[0.28em] uppercase transition-colors duration-300 sm:block',
+                scrolled ? 'text-ink-muted' : 'text-brand-100/70',
+              )}
+            >
               {site?.location ?? 'Tekax, Yucatán'}
             </span>
           </span>
@@ -62,36 +87,47 @@ export function SiteHeader() {
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Navegación principal">
-          {nav.map((item) => (
-            <NavLink
-              key={`${item.to}-${item.label}`}
-              to={item.to}
-              end={item.to === '/'}
-              className={({ isActive }) =>
-                cn(
-                  'relative rounded-full px-4 py-2 text-sm font-medium transition-colors',
-                  isActive
-                    ? 'text-brand-800'
-                    : 'text-ink-soft hover:bg-brand-50 hover:text-brand-900',
-                )
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  {item.label}
-                  {isActive ? (
-                    <span className="absolute inset-x-4 -bottom-0.5 h-px bg-brand-500" />
-                  ) : null}
-                </>
-              )}
-            </NavLink>
-          ))}
+          {nav.map((item) => {
+            const active = isNavItemActive(item.to)
+            return (
+              <Link
+                key={`${item.to}-${item.label}`}
+                to={item.to}
+                aria-current={active ? 'page' : undefined}
+                className={cn(
+                  'group relative rounded-full px-4 py-2 text-sm font-medium transition-colors',
+                  scrolled
+                    ? active
+                      ? 'text-brand-800'
+                      : 'text-ink-soft hover:bg-brand-50 hover:text-brand-900'
+                    : active
+                      ? 'text-white'
+                      : 'text-brand-100/85 hover:bg-white/10 hover:text-white',
+                )}
+              >
+                {item.label}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'absolute inset-x-4 -bottom-0.5 h-px origin-center scale-x-0 transition-transform duration-300 ease-out',
+                    scrolled ? 'bg-brand-500' : 'bg-brand-300',
+                    active ? 'scale-x-100' : 'group-hover:scale-x-100',
+                  )}
+                />
+              </Link>
+            )
+          })}
         </nav>
 
         <div className="flex items-center gap-2">
           <Link
             to="/vida-parroquial/apoya-nuestra-mision"
-            className="hidden rounded-full bg-brand-900 px-5 py-2.5 text-sm font-semibold text-brand-50 transition-colors hover:bg-brand-800 md:inline-flex"
+            className={cn(
+              'hidden rounded-full px-5 py-2.5 text-sm font-semibold transition-colors md:inline-flex',
+              scrolled
+                ? 'bg-brand-900 text-brand-50 hover:bg-brand-800'
+                : 'border border-white/35 text-white hover:bg-white/10',
+            )}
           >
             Apoya nuestra misión
           </Link>
@@ -99,7 +135,12 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={toggleMobileMenu}
-            className="inline-flex size-11 items-center justify-center rounded-full bg-brand-100 text-brand-900 transition-colors hover:bg-brand-200 lg:hidden"
+            className={cn(
+              'inline-flex size-11 items-center justify-center rounded-full transition-colors lg:hidden',
+              scrolled
+                ? 'bg-brand-100 text-brand-900 hover:bg-brand-200'
+                : 'border border-white/20 bg-white/10 text-white hover:bg-white/20',
+            )}
             aria-expanded={open}
             aria-controls="menu-movil"
             aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
@@ -109,7 +150,9 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {isPending ? <div className="h-px w-full bg-cream-deep" /> : null}
+      {isPending ? (
+        <div className={cn('h-px w-full', scrolled ? 'bg-cream-deep' : 'bg-white/10')} />
+      ) : null}
 
       {/* Menu movil */}
       <div
@@ -121,23 +164,24 @@ export function SiteHeader() {
         )}
       >
         <nav className="flex flex-col gap-1" aria-label="Navegación móvil">
-          {nav.map((item) => (
-            <NavLink
-              key={`m-${item.to}-${item.label}`}
-              to={item.to}
-              end={item.to === '/'}
-              onClick={closeMobileMenu}
-              className={({ isActive }) =>
-                cn(
+          {nav.map((item) => {
+            const active = isNavItemActive(item.to)
+            return (
+              <Link
+                key={`m-${item.to}-${item.label}`}
+                to={item.to}
+                onClick={closeMobileMenu}
+                aria-current={active ? 'page' : undefined}
+                className={cn(
                   'flex items-center justify-between rounded-xl px-4 py-3.5 font-display text-lg',
-                  isActive ? 'bg-brand-100 text-brand-900' : 'text-ink hover:bg-brand-50',
-                )
-              }
-            >
-              {item.label}
-              <Icon name="arrowRight" className="size-4 text-brand-500" />
-            </NavLink>
-          ))}
+                  active ? 'bg-brand-100 text-brand-900' : 'text-ink hover:bg-brand-50',
+                )}
+              >
+                {item.label}
+                <Icon name="arrowRight" className="size-4 text-brand-500" />
+              </Link>
+            )
+          })}
         </nav>
 
         <Link
