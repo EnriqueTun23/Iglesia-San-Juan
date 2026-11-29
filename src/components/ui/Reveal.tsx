@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type ElementType, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
 
 import { cn } from '@/lib/cn'
 
@@ -7,57 +8,21 @@ export interface RevealProps {
   className?: string
   /** Retraso en milisegundos para encadenar animaciones. */
   delay?: number
-  as?: ElementType
 }
 
-function prefersReducedMotion() {
-  return (
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  )
-}
-
-/**
- * Revela el contenido al entrar en el viewport.
- * Respeta la preferencia del sistema de reducir el movimiento.
- */
-export function Reveal({ children, className, delay = 0, as: Tag = 'div' }: RevealProps) {
-  const ref = useRef<HTMLElement>(null)
-  const [visible, setVisible] = useState(
-    () => prefersReducedMotion() || typeof IntersectionObserver === 'undefined',
-  )
-
-  useEffect(() => {
-    const node = ref.current
-    if (!node || visible) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setVisible(true)
-            observer.disconnect()
-          }
-        }
-      },
-      { rootMargin: '0px 0px -12% 0px', threshold: 0.1 },
-    )
-
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [visible])
+/** Revela el contenido una sola vez al entrar al viewport con Motion. */
+export function Reveal({ children, className, delay = 0 }: RevealProps) {
+  const reduceMotion = useReducedMotion()
 
   return (
-    <Tag
-      ref={ref}
-      className={cn(
-        'transition-[opacity,transform] duration-700 ease-[var(--ease-out-soft)] motion-reduce:transition-none',
-        visible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0',
-        className,
-      )}
-      style={{ transitionDelay: visible ? `${delay}ms` : '0ms' }}
+    <motion.div
+      className={cn(className)}
+      initial={reduceMotion ? false : { opacity: 0, y: 24, filter: 'blur(4px)' }}
+      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0, filter: 'blur(0px)' }}
+      viewport={{ once: true, amount: 0.16 }}
+      transition={{ duration: 0.72, delay: delay / 1000, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
-    </Tag>
+    </motion.div>
   )
 }

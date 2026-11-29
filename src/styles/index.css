@@ -168,6 +168,66 @@
    Componentes de bajo nivel
    ========================================================================== */
 @layer components {
+  .section-cream {
+    background:
+      radial-gradient(circle at 8% 12%, rgb(195 226 172 / 0.42), transparent 28rem),
+      linear-gradient(135deg, var(--color-cream) 0%, #fff 48%, #edf6e9 100%);
+  }
+
+  .section-white {
+    background:
+      radial-gradient(circle at 92% 16%, rgb(233 245 223 / 0.9), transparent 26rem),
+      linear-gradient(155deg, #fff 0%, #fff 58%, #f2f8ee 100%);
+  }
+
+  .section-soft {
+    background:
+      radial-gradient(circle at 82% 18%, rgb(157 204 125 / 0.34), transparent 25rem),
+      linear-gradient(140deg, #f5f8f1 0%, #fff 52%, #eaf4e4 100%);
+  }
+
+  .section-deep {
+    background:
+      radial-gradient(circle at 88% 12%, rgb(157 204 125 / 0.25), transparent 28rem),
+      linear-gradient(135deg, var(--color-brand-950), var(--color-brand-900) 55%, var(--color-brand-800));
+  }
+
+  .card-premium {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgb(207 214 200 / 0.82);
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(circle at 100% 0%, rgb(233 245 223 / 0.8), transparent 11rem),
+      linear-gradient(145deg, rgb(255 255 255 / 0.98), rgb(248 251 246 / 0.94));
+    box-shadow: 0 2px 3px rgb(23 35 27 / 0.03), 0 12px 28px -18px rgb(7 58 28 / 0.32);
+    transition: transform 0.42s var(--ease-out-soft), border-color 0.35s ease, box-shadow 0.42s var(--ease-out-soft), background-position 0.5s ease;
+  }
+
+  .card-premium:hover {
+    transform: translateY(-0.4rem);
+    border-color: var(--color-brand-300);
+    box-shadow: 0 5px 10px rgb(23 35 27 / 0.06), 0 24px 42px -22px rgb(7 58 28 / 0.42);
+  }
+
+  .card-icon {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 8px 16px -12px rgb(7 58 28 / 0.6);
+    transition: transform 0.4s var(--ease-out-soft), background-color 0.35s ease, color 0.35s ease;
+  }
+
+  .group:hover .card-icon {
+    transform: translateY(-2px) rotate(-3deg);
+  }
+
+  .card-image > img {
+    transition: transform 0.75s var(--ease-out-soft), filter 0.5s ease;
+  }
+
+  .group:hover .card-image > img {
+    transform: scale(1.055);
+    filter: saturate(1.06);
+  }
+
   .link-underline {
     background-image: linear-gradient(currentColor, currentColor);
     background-position: 0 100%;
@@ -195,6 +255,69 @@
     flex: 1;
     background: linear-gradient(90deg, transparent, currentColor, transparent);
   }
+
+  .image-zoom {
+    overflow: hidden;
+  }
+
+  .image-zoom > img {
+    transition: transform 0.9s var(--ease-out-soft), filter 0.6s ease;
+  }
+
+  .image-zoom:hover > img {
+    transform: scale(1.045);
+    filter: saturate(1.07);
+  }
+
+  .hero-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+  }
+
+  .hero-control {
+    display: inline-flex;
+    width: 2.25rem;
+    height: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    border-radius: 9999px;
+    color: white;
+    transition: transform 0.25s var(--ease-out-soft), background-color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .hero-control:hover {
+    transform: translateY(-2px);
+    border-color: rgb(255 255 255 / 0.6);
+    background-color: rgb(255 255 255 / 0.14);
+  }
+
+  .hero-progress {
+    height: 2px;
+    overflow: hidden;
+    background: rgb(255 255 255 / 0.24);
+  }
+
+  .hero-progress-bar {
+    display: block;
+    height: 100%;
+    background: var(--color-brand-300);
+    transform-origin: left;
+    animation: hero-progress linear both;
+  }
+
+  .page-header-image {
+    animation: page-header-image 12s var(--ease-out-soft) both;
+  }
+
+  .page-header-content > * {
+    animation: hero-copy-in 0.7s var(--ease-out-soft) both;
+  }
+
+  .page-header-content > :nth-child(1) { animation-delay: 40ms; }
+  .page-header-content > :nth-child(2) { animation-delay: 110ms; }
+  .page-header-content > :nth-child(3) { animation-delay: 190ms; }
 }
 
 /* ==========================================================================
@@ -229,10 +352,44 @@
   }
 }
 
+@keyframes hero-image {
+  from { transform: scale(1.015); }
+  to { transform: scale(1.09); }
+}
+
+@keyframes hero-copy-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes page-header-image {
+  from { transform: scale(1.03); }
+  to { transform: scale(1.1); }
+}
+
 .animate-reveal {
   animation: reveal-up 0.7s var(--ease-out-soft) both;
 }
 
 .animate-fade-in {
   animation: fade-in 0.5s ease both;
+}
+
+.animate-hero-image {
+  animation: hero-image 8.5s var(--ease-out-soft) both;
+}
+
+.hero-copy-item {
+  animation: hero-copy-in 0.75s var(--ease-out-soft) var(--reveal-delay, 0ms) both;
 }

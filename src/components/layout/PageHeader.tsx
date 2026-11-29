@@ -35,7 +35,7 @@ export function PageHeader({
           <img
             src={image}
             alt=""
-            className="absolute inset-0 size-full object-cover opacity-30"
+            className="page-header-image absolute inset-0 size-full object-cover opacity-30"
             loading="lazy"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-950/80 to-brand-950/60" />
@@ -47,7 +47,8 @@ export function PageHeader({
         </>
       )}
 
-      <Container className="relative py-16 md:py-24">
+      <div className="hero-grain absolute inset-0 opacity-25" aria-hidden="true" />
+      <Container className="page-header-content relative py-16 md:py-24">
         {breadcrumbs?.length ? (
           <nav aria-label="Migas de pan" className="mb-6">
             <ol className="flex flex-wrap items-center gap-2 text-sm text-brand-200/70">

@@ -62,7 +62,7 @@ export function OfficeHoursSection({
 
           {/* Revista */}
           <Reveal delay={120}>
-            <div className="relative h-full overflow-hidden rounded-3xl bg-brand-900 shadow-lift">
+            <div className="image-zoom relative h-full overflow-hidden rounded-3xl bg-brand-900 shadow-lift">
               <img
                 src={magazine.image}
                 alt={magazine.imageAlt}

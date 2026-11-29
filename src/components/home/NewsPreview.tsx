@@ -17,7 +17,7 @@ export function NewsPreview() {
   if (!items.length) return null
 
   return (
-    <section className="py-16 md:py-24">
+    <section className="section-white relative isolate overflow-hidden py-16 md:py-24">
       <Container>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>

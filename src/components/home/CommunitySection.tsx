@@ -12,7 +12,7 @@ export function CommunitySection({ data }: { data: CommunitySectionData }) {
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal className="relative order-2 lg:order-1">
-            <div className="overflow-hidden rounded-3xl shadow-lift">
+            <div className="image-zoom overflow-hidden rounded-3xl shadow-lift">
               <img
                 src={data.image}
                 alt={data.imageAlt}

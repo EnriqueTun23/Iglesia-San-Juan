@@ -35,14 +35,14 @@ export function FeatureGrid({
             <Reveal key={item.id} delay={index * 70}>
               <Link
                 to={item.to}
-                className="group relative flex h-full flex-col gap-4 overflow-hidden rounded-2xl border border-line bg-surface p-7 transition-all duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-lift"
+                className="card-premium group relative flex h-full flex-col gap-4 p-7"
               >
                 {item.tag ? (
                   <Badge tone="gold" className="absolute top-5 right-5">
                     {item.tag}
                   </Badge>
                 ) : null}
-                <span className="inline-flex size-13 items-center justify-center rounded-2xl bg-brand-100 text-brand-700 transition-colors group-hover:bg-brand-900 group-hover:text-brand-50">
+                <span className="card-icon inline-flex size-13 items-center justify-center rounded-2xl bg-brand-100 text-brand-700 transition-colors group-hover:bg-brand-900 group-hover:text-brand-50">
                   <Icon name={item.icon} className="size-6" />
                 </span>
                 <h3 className="font-display text-xl font-semibold text-ink">{item.title}</h3>

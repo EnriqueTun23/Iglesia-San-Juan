@@ -15,9 +15,9 @@ export function QuickAccess({ items }: { items: QuickAccessItem[] }) {
             <Reveal key={item.id} delay={index * 60}>
               <Link
                 to={item.to}
-                className="group flex h-full items-center gap-4 rounded-2xl border border-line bg-surface px-5 py-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-lift"
+                className="card-premium group flex h-full items-center gap-4 px-5 py-5 sm:px-6 sm:py-6"
               >
-                <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-700 transition-colors group-hover:bg-brand-900 group-hover:text-brand-50">
+                <span className="card-icon inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-700 transition-colors group-hover:bg-brand-900 group-hover:text-brand-50">
                   <Icon name={item.icon} className="size-6" />
                 </span>
                 <span className="min-w-0 flex-1">

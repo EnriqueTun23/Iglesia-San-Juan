@@ -22,10 +22,10 @@ export interface SectionProps {
 }
 
 const TONES = {
-  cream: 'bg-cream',
-  white: 'bg-surface',
-  soft: 'bg-cream-deep',
-  deep: 'bg-brand-900 text-brand-50',
+  cream: 'section-cream',
+  white: 'section-white',
+  soft: 'section-soft',
+  deep: 'section-deep text-brand-50',
 } as const
 
 /** Bloque de seccion con fondo configurable. */
@@ -37,7 +37,7 @@ export function Section({
   children,
 }: SectionProps) {
   return (
-    <Tag id={id} className={cn('py-16 md:py-24', TONES[tone], className)}>
+    <Tag id={id} className={cn('relative isolate overflow-hidden py-16 md:py-24', TONES[tone], className)}>
       {children}
     </Tag>
   )

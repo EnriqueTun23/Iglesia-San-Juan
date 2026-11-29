@@ -1,119 +1,125 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
+import { AnimatePresence, motion, useReducedMotion, type PanInfo } from 'motion/react'
 
 import { Icon } from '@/components/ui/Icon'
 import type { HeroSlide } from '@/types'
 
-const INTERVAL = 7000
+const INTERVAL = 7200
+const EASE = [0.22, 1, 0.36, 1] as const
 
 export function Hero({ slides }: { slides: HeroSlide[] }) {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const timer = useRef<number | undefined>(undefined)
-
+  const reduceMotion = useReducedMotion()
   const count = slides.length
 
   useEffect(() => {
-    if (count <= 1 || paused) return
-    timer.current = window.setTimeout(() => {
-      setIndex((current) => (current + 1) % count)
-    }, INTERVAL)
+    if (count <= 1 || paused || reduceMotion) return
+    timer.current = window.setTimeout(() => setIndex((current) => (current + 1) % count), INTERVAL)
     return () => window.clearTimeout(timer.current)
-  }, [index, count, paused])
+  }, [index, count, paused, reduceMotion])
+
+  const goTo = useCallback((nextIndex: number) => setIndex((nextIndex + count) % count), [count])
+  const next = useCallback(() => goTo(index + 1), [goTo, index])
+  const previous = useCallback(() => goTo(index - 1), [goTo, index])
+  const onDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    if (info.offset.x > 56 || info.velocity.x > 450) previous()
+    else if (info.offset.x < -56 || info.velocity.x < -450) next()
+  }
 
   if (!count) return null
-
   const slide = slides[index]
 
   return (
-    <section
-      className="relative isolate flex min-h-[min(84vh,46rem)] items-end overflow-hidden bg-brand-950"
+    <motion.section
+      className="relative isolate flex min-h-[calc(100svh-4.5rem)] touch-pan-y items-end overflow-hidden bg-brand-950 sm:min-h-[min(92svh,54rem)] lg:min-h-[min(92svh,62rem)]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false)
+      }}
+      drag={reduceMotion ? false : 'x'}
+      dragConstraints={{ left: 0, right: 0 }}
+      dragElastic={0.08}
+      onDragEnd={onDragEnd}
       aria-roledescription="carrusel"
       aria-label="Mensajes principales de la parroquia"
     >
-      {/* Fondo del slide activo */}
-      {slides.map((item, itemIndex) => (
-        <div
-          key={item.id}
-          aria-hidden={itemIndex !== index}
-          className="absolute inset-0 transition-opacity duration-[1200ms] ease-[var(--ease-out-soft)]"
-          style={{ opacity: itemIndex === index ? 1 : 0 }}
+      <AnimatePresence initial={false} mode="sync">
+        <motion.div
+          key={slide.id}
+          className="absolute inset-0"
+          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.025 }}
+          animate={{ opacity: 1, scale: 1.08 }}
+          exit={{ opacity: 0, scale: 1.03 }}
+          transition={{ duration: reduceMotion ? 0.01 : 1.35, ease: EASE }}
         >
-          <img
-            src={item.image}
-            alt={itemIndex === index ? item.imageAlt : ''}
-            className="size-full object-cover"
-            loading={itemIndex === 0 ? 'eager' : 'lazy'}
-          />
-        </div>
-      ))}
+          <img src={slide.image} alt={slide.imageAlt} className="size-full object-cover object-center" loading={index === 0 ? 'eager' : 'lazy'} />
+        </motion.div>
+      </AnimatePresence>
 
-      <div className="absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-950/55 to-brand-950/25" />
+      <div className="absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-950/60 to-brand-950/20" />
       <div className="absolute inset-0 bg-gradient-to-r from-brand-950/85 via-brand-950/25 to-transparent" />
+      <div className="hero-grain absolute inset-0 opacity-30" aria-hidden="true" />
 
-      <div className="container-page relative z-10 pt-28 pb-16 md:pt-36 md:pb-24">
-        <div className="max-w-3xl" key={slide.id}>
-          <span className="inline-flex items-center gap-2 rounded-full bg-brand-300/90 px-5 py-2 text-xs font-bold tracking-[0.14em] text-brand-950 uppercase shadow-lift">
-            <Icon name="sun" className="size-3.5" />
-            {slide.eyebrow}
-          </span>
+      <div className="container-page relative z-10 pt-24 pb-12 sm:pt-28 sm:pb-16 md:pt-36 md:pb-24">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={slide.id}
+            className="max-w-3xl"
+            initial="hidden"
+            animate="visible"
+            exit="hidden"
+            variants={{ visible: { transition: { staggerChildren: 0.09, delayChildren: 0.04 } }, hidden: {} }}
+          >
+            <motion.span variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }} transition={{ duration: 0.65, ease: EASE }} className="inline-flex items-center gap-2 rounded-full bg-brand-300/90 px-5 py-2 text-xs font-bold tracking-[0.14em] text-brand-950 uppercase shadow-lift">
+              <Icon name="sun" className="size-3.5" />
+              {slide.eyebrow}
+            </motion.span>
+            <motion.h1 variants={{ hidden: { opacity: 0, y: 26 }, visible: { opacity: 1, y: 0 } }} transition={{ duration: 0.72, ease: EASE }} className="mt-5 max-w-4xl font-display text-[clamp(2.5rem,7vw,5.6rem)] leading-[1.02] font-bold text-white">
+              {slide.title}
+            </motion.h1>
+            <motion.p variants={{ hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0 } }} transition={{ duration: 0.7, ease: EASE }} className="mt-5 max-w-2xl font-display text-base leading-relaxed text-brand-50/90 italic sm:text-lg md:mt-6 md:text-2xl">
+              {slide.quote}
+            </motion.p>
+            <motion.div variants={{ hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0 } }} transition={{ duration: 0.65, ease: EASE }} className="mt-9 flex flex-wrap items-center gap-4">
+              <motion.div whileHover={reduceMotion ? undefined : { y: -3 }} whileTap={{ scale: 0.98 }}>
+                <Link to={slide.cta.to} className="inline-flex h-13 items-center gap-2.5 rounded-full bg-white px-7 text-base font-semibold text-brand-950 shadow-lift">
+                  {slide.cta.label}<Icon name="arrowRight" className="size-4" />
+                </Link>
+              </motion.div>
+              <motion.div whileHover={reduceMotion ? undefined : { y: -3 }} whileTap={{ scale: 0.98 }}>
+                <Link to="/vida-parroquial" className="inline-flex h-13 items-center gap-2 rounded-full border border-white/35 px-7 text-base font-semibold text-white transition-colors hover:bg-white/10">
+                  Vida parroquial
+                </Link>
+              </motion.div>
+            </motion.div>
+          </motion.div>
+        </AnimatePresence>
 
-          <h1 className="mt-6 font-display text-4xl leading-[1.05] font-bold text-white sm:text-5xl lg:text-7xl">
-            {slide.title}
-          </h1>
-
-          <p className="mt-6 max-w-2xl font-display text-lg leading-relaxed text-brand-50/90 italic md:text-2xl">
-            {slide.quote}
-          </p>
-
-          <div className="mt-9 flex flex-wrap items-center gap-4">
-            <Link
-              to={slide.cta.to}
-              className="inline-flex h-13 items-center gap-2.5 rounded-full bg-white px-7 text-base font-semibold text-brand-950 shadow-lift transition-transform duration-300 hover:-translate-y-0.5"
-            >
-              {slide.cta.label}
-              <Icon name="arrowRight" className="size-4" />
-            </Link>
-            <Link
-              to="/vida-parroquial"
-              className="inline-flex h-13 items-center gap-2 rounded-full border border-white/35 px-7 text-base font-semibold text-white transition-colors hover:bg-white/10"
-            >
-              Vida parroquial
-            </Link>
-          </div>
-        </div>
-
-        {/* Navegacion del carrusel */}
         {count > 1 ? (
-          <div className="mt-14 flex items-center gap-6">
-            <div className="flex items-center gap-3">
-              {slides.map((item, itemIndex) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setIndex(itemIndex)}
-                  aria-label={`Ir a ${item.eyebrow}`}
-                  aria-current={itemIndex === index}
-                  className="group inline-flex size-4 items-center justify-center"
-                >
-                  <span
-                    className={`block size-2.5 rounded-full transition-all duration-300 ${
-                      itemIndex === index
-                        ? 'scale-125 bg-brand-300'
-                        : 'bg-white/45 group-hover:bg-white/70'
-                    }`}
-                  />
-                </button>
-              ))}
+          <div className="mt-10 sm:mt-14">
+            <div className="flex items-center gap-5">
+              <div className="flex items-center gap-3">
+                {slides.map((item, itemIndex) => (
+                  <button key={item.id} type="button" onClick={() => goTo(itemIndex)} aria-label={`Ir a ${item.eyebrow}`} aria-current={itemIndex === index} className="group inline-flex size-4 items-center justify-center">
+                    <motion.span layout transition={{ duration: 0.38, ease: EASE }} className={`block rounded-full ${itemIndex === index ? 'h-2.5 w-8 bg-brand-300' : 'size-2.5 bg-white/45 group-hover:bg-white/70'}`} />
+                  </button>
+                ))}
+              </div>
+              <span className="text-xs font-semibold tracking-[0.2em] text-white/50 uppercase">{String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}</span>
+              <div className="hidden items-center gap-2 border-l border-white/20 pl-5 sm:flex">
+                <motion.button type="button" onClick={previous} whileHover={{ y: -2 }} whileTap={{ scale: 0.92 }} className="hero-control" aria-label="Mensaje anterior"><Icon name="arrowLeft" className="size-4" /></motion.button>
+                <motion.button type="button" onClick={next} whileHover={{ y: -2 }} whileTap={{ scale: 0.92 }} className="hero-control" aria-label="Siguiente mensaje"><Icon name="arrowRight" className="size-4" /></motion.button>
+              </div>
             </div>
-            <span className="text-xs font-semibold tracking-[0.2em] text-white/50 uppercase">
-              {String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
-            </span>
+            <div className="hero-progress mt-4 max-w-40" aria-hidden="true"><span key={`${index}-${paused}`} className="hero-progress-bar" style={{ animationDuration: `${INTERVAL}ms`, animationPlayState: paused ? 'paused' : 'running' }} /></div>
           </div>
         ) : null}
       </div>
-    </section>
+    </motion.section>
   )
 }

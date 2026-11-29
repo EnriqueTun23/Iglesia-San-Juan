@@ -68,10 +68,10 @@ export function HomePage() {
             {home.parishLife.items.map((item, index) => (
               <div
                 key={item.id}
-                className="group flex flex-col gap-4 rounded-2xl border border-line bg-cream/60 p-7 transition-colors hover:border-brand-300 hover:bg-brand-50/50"
+                className="card-premium group flex flex-col gap-4 p-7"
                 style={{ transitionDelay: `${index * 60}ms` }}
               >
-                <span className="inline-flex size-12 items-center justify-center rounded-xl bg-brand-900 text-brand-50">
+                <span className="card-icon inline-flex size-12 items-center justify-center rounded-xl bg-brand-900 text-brand-50">
                   <Icon name={item.icon} className="size-5" />
                 </span>
                 <h3 className="font-display text-lg font-semibold text-ink">{item.title}</h3>

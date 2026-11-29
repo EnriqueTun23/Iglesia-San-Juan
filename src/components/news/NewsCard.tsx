@@ -19,7 +19,7 @@ export function NewsCard({ item, variant = 'default', className }: NewsCardProps
       <Link
         to={`/noticias/${item.slug}`}
         className={cn(
-          'group flex items-start gap-4 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-brand-300 hover:bg-brand-50/40',
+          'card-premium group flex items-start gap-4 rounded-xl p-4',
           className,
         )}
       >
@@ -47,17 +47,17 @@ export function NewsCard({ item, variant = 'default', className }: NewsCardProps
   return (
     <article
       className={cn(
-        'group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-lift',
+        'card-premium group flex h-full flex-col',
         className,
       )}
     >
       <Link to={`/noticias/${item.slug}`} className="flex h-full flex-col">
         {item.image ? (
-          <div className="overflow-hidden">
+          <div className="card-image overflow-hidden">
             <img
               src={item.image}
               alt={item.imageAlt ?? item.title}
-              className="aspect-16/10 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              className="aspect-16/10 w-full object-cover"
               loading="lazy"
             />
           </div>
