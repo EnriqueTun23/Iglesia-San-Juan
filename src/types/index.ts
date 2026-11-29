@@ -65,6 +65,38 @@ export interface SiteConfig {
   emergencyNote?: string
 }
 
+/* -------------------------------------------------------- Tema litúrgico - */
+
+export type LiturgicalThemeId = 'verde' | 'morado' | 'blanco'
+
+/** Escala cromática usada por las utilidades `brand-*` de Tailwind. */
+export interface LiturgicalThemeColors {
+  50: string
+  100: string
+  200: string
+  300: string
+  400: string
+  500: string
+  600: string
+  700: string
+  800: string
+  900: string
+  950: string
+}
+
+export interface LiturgicalTheme {
+  label: string
+  description: string
+  liturgicalTimes: string[]
+  colors: LiturgicalThemeColors
+}
+
+/** Archivo editable `/public/data/theme.json`. */
+export interface LiturgicalThemeConfig {
+  activeTheme: LiturgicalThemeId
+  themes: Record<LiturgicalThemeId, LiturgicalTheme>
+}
+
 /* ---------------------------------------------------------------- Home --- */
 
 export interface HeroSlide {

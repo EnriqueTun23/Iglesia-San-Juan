@@ -168,9 +168,17 @@ Hoy son ilustraciones SVG generadas (`npm run generate:images`). Para usar fotog
 
 ## Diseño
 
-Los tokens viven en `src/styles/index.css` dentro de `@theme`:
+El tema litúrgico activo se elige en [`public/data/theme.json`](public/data/theme.json), sin cambiar código. Edita `"activeTheme"` con uno de estos valores:
 
-- **Verde litúrgico**: `--color-brand-50 … --color-brand-950` (principal `--color-brand-900: #073a1c`).
+- `"verde"`: Tiempo Ordinario.
+- `"morado"`: Adviento y Cuaresma.
+- `"blanco"`: Navidad y Pascua; usa blanco cálido con acentos dorados.
+
+Cada tema incluye su propia escala `50` a `950`; puede ajustarse ahí si se desea una variante de color. El mismo JSON deja documentados los tiempos a los que corresponde cada tema.
+
+Los tokens base viven en `src/styles/index.css` dentro de `@theme`:
+
+- **Tema litúrgico**: `--color-brand-50 … --color-brand-950`, cargado desde `theme.json` al abrir el sitio (verde como respaldo inicial).
 - **Tinta**: `--color-ink`, `--color-ink-soft`, `--color-ink-muted`, `--color-ink-faint`.
 - **Superficies**: `--color-cream`, `--color-cream-deep`, `--color-surface`, `--color-line`.
 - **Tipografía**: `--font-display` (Playfair Display) para títulos, `--font-sans` (Noto Sans) para texto.

@@ -1,0 +1,59 @@
+{
+  "activeTheme": "verde",
+  "themes": {
+    "verde": {
+      "label": "Tiempo Ordinario",
+      "description": "Verde litúrgico para la vida cotidiana de la Iglesia.",
+      "liturgicalTimes": ["Tiempo Ordinario"],
+      "colors": {
+        "50": "#f4faf0",
+        "100": "#e9f5df",
+        "200": "#c3e2ac",
+        "300": "#9dcc7d",
+        "400": "#6fae63",
+        "500": "#4a8f52",
+        "600": "#2c7c40",
+        "700": "#14652f",
+        "800": "#0b4a24",
+        "900": "#073a1c",
+        "950": "#042314"
+      }
+    },
+    "morado": {
+      "label": "Adviento y Cuaresma",
+      "description": "Morado litúrgico para los tiempos de espera, conversión y preparación.",
+      "liturgicalTimes": ["Adviento", "Cuaresma"],
+      "colors": {
+        "50": "#faf7fc",
+        "100": "#f2ebf7",
+        "200": "#e5d5ed",
+        "300": "#cfb4dd",
+        "400": "#b286c7",
+        "500": "#925da9",
+        "600": "#78458d",
+        "700": "#60336f",
+        "800": "#4c2857",
+        "900": "#3d2046",
+        "950": "#28132f"
+      }
+    },
+    "blanco": {
+      "label": "Navidad y Pascua",
+      "description": "Blanco litúrgico con acentos dorados para las solemnidades de alegría y resurrección.",
+      "liturgicalTimes": ["Navidad", "Pascua"],
+      "colors": {
+        "50": "#fffef9",
+        "100": "#fffaf0",
+        "200": "#f7ebce",
+        "300": "#ead7a2",
+        "400": "#d5b968",
+        "500": "#bd9833",
+        "600": "#9c751c",
+        "700": "#7c5918",
+        "800": "#634719",
+        "900": "#513a16",
+        "950": "#2f200a"
+      }
+    }
+  }
+}

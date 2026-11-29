@@ -5,6 +5,8 @@
 export const queryKeys = {
   site: ['site'] as const,
 
+  theme: ['theme'] as const,
+
   home: ['home'] as const,
 
   news: {
