@@ -35,7 +35,7 @@ export function NewsCard({ item, variant = 'default', className }: NewsCardProps
           <span className="text-[0.65rem] font-bold tracking-[0.16em] text-brand-600 uppercase">
             {newsCategoryLabel(item.category)}
           </span>
-          <span className="mt-1 block font-display text-base leading-snug font-semibold text-ink group-hover:text-brand-800">
+          <span className="mt-1 block font-display text-base leading-snug font-semibold text-ink transition-colors group-hover:text-gold">
             {item.title}
           </span>
           <span className="mt-1 block text-xs text-ink-muted">{formatLongDate(item.date)}</span>
@@ -66,18 +66,21 @@ export function NewsCard({ item, variant = 'default', className }: NewsCardProps
         <div className="flex flex-1 flex-col gap-3 p-6">
           <div className="flex items-center gap-3">
             <Badge tone="brand">{newsCategoryLabel(item.category)}</Badge>
-            <time className="text-xs text-ink-muted" dateTime={item.date}>
+            <time
+              className="rounded-full bg-gold-soft px-2.5 py-1 text-xs font-semibold text-gold"
+              dateTime={item.date}
+            >
               {formatLongDate(item.date)}
             </time>
           </div>
 
-          <h3 className="font-display text-xl leading-snug font-semibold text-ink group-hover:text-brand-800">
+          <h3 className="font-display text-xl leading-snug font-semibold text-ink transition-colors group-hover:text-gold">
             {item.title}
           </h3>
 
           <p className="flex-1 text-sm leading-relaxed text-ink-muted">{item.excerpt}</p>
 
-          <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-brand-700">
+          <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 transition-colors group-hover:text-gold">
             Leer la noticia
             <Icon
               name="arrowRight"

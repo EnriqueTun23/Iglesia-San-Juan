@@ -17,7 +17,7 @@ export function QuickAccess({ items }: { items: QuickAccessItem[] }) {
                 to={item.to}
                 className="card-premium group flex h-full items-center gap-4 px-5 py-5 sm:px-6 sm:py-6"
               >
-                <span className="card-icon inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-700 transition-colors group-hover:bg-brand-900 group-hover:text-brand-50">
+                <span className="card-icon inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-700 transition-colors group-hover:bg-gold-soft group-hover:text-gold">
                   <Icon name={item.icon} className="size-6" />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -32,7 +32,7 @@ export function QuickAccess({ items }: { items: QuickAccessItem[] }) {
                 </span>
                 <Icon
                   name="arrowRight"
-                  className="size-5 shrink-0 text-brand-400 transition-transform duration-300 group-hover:translate-x-1"
+                  className="size-5 shrink-0 text-brand-400 transition-all duration-300 group-hover:translate-x-1 group-hover:text-gold"
                 />
               </Link>
             </Reveal>

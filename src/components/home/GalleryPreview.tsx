@@ -36,7 +36,7 @@ export function GalleryPreview() {
             <Reveal key={item.id} delay={index * 60}>
               <Link
                 to="/vida-parroquial/galeria-parroquial"
-                className="group block h-full overflow-hidden rounded-2xl border border-line bg-surface shadow-soft transition-shadow duration-300 hover:shadow-lift"
+                className="group block h-full overflow-hidden rounded-2xl border border-line bg-surface transition-colors duration-300 hover:border-gold"
               >
                 <div className="image-zoom overflow-hidden">
                   <img

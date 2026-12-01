@@ -1,19 +1,24 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { AnimatePresence, motion, useReducedMotion, type PanInfo } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform, type PanInfo } from 'motion/react'
 
 import { Icon } from '@/components/ui/Icon'
 import type { HeroSlide } from '@/types'
 
-const INTERVAL = 7200
+const INTERVAL = 35000
 const EASE = [0.22, 1, 0.36, 1] as const
+const PARALLAX_RANGE = 70
 
 export function Hero({ slides }: { slides: HeroSlide[] }) {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const timer = useRef<number | undefined>(undefined)
+  const sectionRef = useRef<HTMLElement>(null)
   const reduceMotion = useReducedMotion()
   const count = slides.length
+
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] })
+  const parallaxY = useTransform(scrollYProgress, [0, 1], reduceMotion ? [0, 0] : [0, PARALLAX_RANGE])
 
   useEffect(() => {
     if (count <= 1 || paused || reduceMotion) return
@@ -34,6 +39,7 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
 
   return (
     <motion.section
+      ref={sectionRef}
       className="relative isolate flex min-h-[calc(100svh-4.5rem)] touch-pan-y items-end overflow-hidden bg-brand-950 sm:min-h-[min(92svh,54rem)] lg:min-h-[min(92svh,62rem)]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -48,18 +54,20 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
       aria-roledescription="carrusel"
       aria-label="Mensajes principales de la parroquia"
     >
-      <AnimatePresence initial={false} mode="sync">
-        <motion.div
-          key={slide.id}
-          className="absolute inset-0"
-          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.025 }}
-          animate={{ opacity: 1, scale: 1.08 }}
-          exit={{ opacity: 0, scale: 1.03 }}
-          transition={{ duration: reduceMotion ? 0.01 : 1.35, ease: EASE }}
-        >
-          <img src={slide.image} alt={slide.imageAlt} className="size-full object-cover object-center" loading={index === 0 ? 'eager' : 'lazy'} />
-        </motion.div>
-      </AnimatePresence>
+      <motion.div className="absolute -inset-y-20 inset-x-0" style={{ y: parallaxY }}>
+        <AnimatePresence initial={false} mode="sync">
+          <motion.div
+            key={slide.id}
+            className="absolute inset-0"
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.03 }}
+            animate={{ opacity: 1, scale: 1.1 }}
+            exit={{ opacity: 0, scale: 1.04 }}
+            transition={{ duration: reduceMotion ? 0.01 : 1.35, ease: EASE }}
+          >
+            <img src={slide.image} alt={slide.imageAlt} className="size-full object-cover object-center" loading={index === 0 ? 'eager' : 'lazy'} />
+          </motion.div>
+        </AnimatePresence>
+      </motion.div>
 
       <div className="absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-950/60 to-brand-950/20" />
       <div className="absolute inset-0 bg-gradient-to-r from-brand-950/85 via-brand-950/25 to-transparent" />
@@ -102,21 +110,21 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
 
         {count > 1 ? (
           <div className="mt-10 sm:mt-14">
-            <div className="flex items-center gap-5">
-              <div className="flex items-center gap-3">
+            <div className="inline-flex items-center gap-4 rounded-full border border-white/15 bg-white/10 px-4 py-2.5 shadow-lift backdrop-blur-md sm:gap-5 sm:px-5">
+              <div className="flex items-center gap-2.5">
                 {slides.map((item, itemIndex) => (
                   <button key={item.id} type="button" onClick={() => goTo(itemIndex)} aria-label={`Ir a ${item.eyebrow}`} aria-current={itemIndex === index} className="group inline-flex size-4 items-center justify-center">
-                    <motion.span layout transition={{ duration: 0.38, ease: EASE }} className={`block rounded-full ${itemIndex === index ? 'h-2.5 w-8 bg-brand-300' : 'size-2.5 bg-white/45 group-hover:bg-white/70'}`} />
+                    <motion.span layout transition={{ duration: 0.38, ease: EASE }} className={`block rounded-full ${itemIndex === index ? 'h-2.5 w-8 bg-brand-300 shadow-[0_0_10px_rgb(157,204,125,0.6)]' : 'size-2.5 bg-white/40 group-hover:bg-white/70'}`} />
                   </button>
                 ))}
               </div>
-              <span className="text-xs font-semibold tracking-[0.2em] text-white/50 uppercase">{String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}</span>
-              <div className="hidden items-center gap-2 border-l border-white/20 pl-5 sm:flex">
-                <motion.button type="button" onClick={previous} whileHover={{ y: -2 }} whileTap={{ scale: 0.92 }} className="hero-control" aria-label="Mensaje anterior"><Icon name="arrowLeft" className="size-4" /></motion.button>
-                <motion.button type="button" onClick={next} whileHover={{ y: -2 }} whileTap={{ scale: 0.92 }} className="hero-control" aria-label="Siguiente mensaje"><Icon name="arrowRight" className="size-4" /></motion.button>
+              <span className="text-xs font-semibold tracking-[0.2em] text-white/55 uppercase">{String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}</span>
+              <div className="flex items-center gap-1.5 border-l border-white/20 pl-4">
+                <motion.button type="button" onClick={previous} whileHover={{ y: -2 }} whileTap={{ scale: 0.92 }} className="hero-control" aria-label="Mensaje anterior"><Icon name="chevronLeft" className="size-4" /></motion.button>
+                <motion.button type="button" onClick={next} whileHover={{ y: -2 }} whileTap={{ scale: 0.92 }} className="hero-control" aria-label="Siguiente mensaje"><Icon name="chevronRight" className="size-4" /></motion.button>
               </div>
             </div>
-            <div className="hero-progress mt-4 max-w-40" aria-hidden="true"><span key={`${index}-${paused}`} className="hero-progress-bar" style={{ animationDuration: `${INTERVAL}ms`, animationPlayState: paused ? 'paused' : 'running' }} /></div>
+            <div className="hero-progress mt-3 max-w-40" aria-hidden="true"><span key={`${index}-${paused}`} className="hero-progress-bar" style={{ animationDuration: `${INTERVAL}ms`, animationPlayState: paused ? 'paused' : 'running' }} /></div>
           </div>
         ) : null}
       </div>

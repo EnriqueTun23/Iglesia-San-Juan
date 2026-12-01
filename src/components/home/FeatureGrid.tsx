@@ -42,14 +42,14 @@ export function FeatureGrid({
                     {item.tag}
                   </Badge>
                 ) : null}
-                <span className="card-icon inline-flex size-13 items-center justify-center rounded-2xl bg-brand-100 text-brand-700 transition-colors group-hover:bg-brand-900 group-hover:text-brand-50">
+                <span className="card-icon inline-flex size-13 items-center justify-center rounded-2xl bg-brand-100 text-brand-700 transition-colors group-hover:bg-gold-soft group-hover:text-gold">
                   <Icon name={item.icon} className="size-6" />
                 </span>
                 <h3 className="font-display text-xl font-semibold text-ink">{item.title}</h3>
                 <p className="flex-1 text-sm leading-relaxed text-ink-muted">
                   {item.description}
                 </p>
-                <span className="inline-flex items-center gap-2 text-sm font-semibold text-brand-700">
+                <span className="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 transition-colors group-hover:text-gold">
                   Conocer más
                   <Icon
                     name="arrowRight"
