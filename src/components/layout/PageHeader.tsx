@@ -48,7 +48,7 @@ export function PageHeader({
       )}
 
       <div className="hero-grain absolute inset-0 opacity-25" aria-hidden="true" />
-      <Container className="page-header-content relative py-16 md:py-24">
+      <Container className="page-header-content relative pt-28 pb-16 md:pt-36 md:pb-24">
         {breadcrumbs?.length ? (
           <nav aria-label="Migas de pan" className="mb-6">
             <ol className="flex flex-wrap items-center gap-2 text-sm text-brand-200/70">
@@ -74,7 +74,7 @@ export function PageHeader({
         ) : null}
 
         {eyebrow ? (
-          <span className="text-xs font-semibold tracking-[0.24em] text-brand-300 uppercase">
+          <span className="text-xs font-semibold tracking-[0.3em] text-gold-400 uppercase">
             {eyebrow}
           </span>
         ) : null}

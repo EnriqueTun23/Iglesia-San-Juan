@@ -50,6 +50,8 @@ Each page in [src/pages/](src/pages/) does, in order: `usePageMeta(title, descri
 
 Extending news body blocks requires three edits: the `NewsBlock` union in `types/index.ts`, the `case` in [src/components/news/NewsBody.tsx](src/components/news/NewsBody.tsx), and the JSON.
 
+Fields added for the parish design: `NavLink.children` (desktop/mobile submenus), `HeroSlide.titleAccent` (gold italic second line) and `HeroSlide.credit` (photo licence credit — required by the CC licences of the Wikimedia images in `public/img/hero-*.jpg`).
+
 Icons are referenced **by string name** in the JSON (`"calendar"`, `"heart"`) and resolved through the `ICONS` map in [src/components/ui/Icon.tsx](src/components/ui/Icon.tsx). A new icon must be imported from `lucide-react` and registered there, or it won't render.
 
 ### Liturgical theme is runtime, not build-time

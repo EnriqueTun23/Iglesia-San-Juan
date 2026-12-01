@@ -34,6 +34,10 @@
   /* Acentos */
   --color-gold: #8a6410;
   --color-gold-soft: #f6ecd2;
+  /* Dorado claro: el acento sobre fondos oscuros (hero, cabecera, botones). */
+  --color-gold-300: #e8c887;
+  --color-gold-400: #d8a94f;
+  --color-gold-500: #c2913b;
   --color-terracotta: #a94e28;
   --color-terracotta-soft: #f8e4da;
 
@@ -268,36 +272,133 @@
     pointer-events: none;
   }
 
-  .hero-control {
+  /* Flechas laterales del hero. */
+  .hero-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 20;
     display: inline-flex;
-    width: 2.25rem;
-    height: 2.25rem;
+    height: 2.75rem;
+    width: 2.75rem;
+    transform: translateY(-50%);
     align-items: center;
     justify-content: center;
-    border: 1px solid rgb(255 255 255 / 0.25);
+    border: 1px solid rgb(255 255 255 / 0.22);
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--color-brand-950) 55%, transparent);
+    color: white;
+    backdrop-filter: blur(6px);
+    transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease-out-soft);
+  }
+
+  .hero-arrow:hover {
+    border-color: rgb(255 255 255 / 0.5);
+    background: color-mix(in srgb, var(--color-brand-950) 78%, transparent);
+  }
+
+  .hero-arrow:active {
+    transform: translateY(-50%) scale(0.94);
+  }
+
+  /* Flecha compacta de la fila inferior (pantallas sin margen lateral). */
+  .hero-mini-arrow {
+    display: inline-flex;
+    height: 2.125rem;
+    width: 2.125rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgb(255 255 255 / 0.22);
     border-radius: 9999px;
     color: white;
-    transition: transform 0.25s var(--ease-out-soft), background-color 0.25s ease, border-color 0.25s ease;
+    background: color-mix(in srgb, var(--color-brand-950) 45%, transparent);
+    backdrop-filter: blur(6px);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
   }
 
-  .hero-control:hover {
-    transform: translateY(-2px);
-    border-color: rgb(255 255 255 / 0.6);
-    background-color: rgb(255 255 255 / 0.14);
+  .hero-mini-arrow:hover {
+    border-color: rgb(255 255 255 / 0.5);
+    background: color-mix(in srgb, var(--color-brand-950) 75%, transparent);
   }
 
-  .hero-progress {
-    height: 2px;
+  /* Punto activo: carril con relleno dorado que marca el tiempo del autoplay. */
+  .hero-dot-track {
+    position: relative;
+    display: block;
+    height: 0.4rem;
+    width: 2.25rem;
     overflow: hidden;
-    background: rgb(255 255 255 / 0.24);
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.3);
   }
 
-  .hero-progress-bar {
+  .hero-dot-fill {
     display: block;
     height: 100%;
-    background: var(--color-brand-300);
+    width: 100%;
+    transform: scaleX(0);
     transform-origin: left;
-    animation: hero-progress linear both;
+    background: var(--color-gold-400);
+    will-change: transform;
+  }
+
+  /* ---------------------------------------------- Carrusel del hero (embla) */
+  .hero-parallax {
+    will-change: transform;
+  }
+
+  /* Ken burns suave: solo la diapositiva activa se acerca. */
+  .hero-slide-image {
+    transform: scale(1.03);
+    transition: transform 9s var(--ease-out-soft);
+  }
+
+  .hero-slide[data-active='true'] .hero-slide-image {
+    transform: scale(1.1);
+  }
+
+  /* El texto entra escalonado cuando la diapositiva pasa a ser la activa. */
+  .hero-slide-copy > * {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+    transition:
+      opacity 0.7s var(--ease-out-soft) var(--reveal-delay, 0ms),
+      transform 0.85s var(--ease-out-soft) var(--reveal-delay, 0ms);
+  }
+
+  .hero-slide[data-active='true'] .hero-slide-copy > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-slide-copy > :nth-child(1) { --reveal-delay: 60ms; }
+  .hero-slide-copy > :nth-child(2) { --reveal-delay: 150ms; }
+  .hero-slide-copy > :nth-child(3) { --reveal-delay: 240ms; }
+  .hero-slide-copy > :nth-child(4) { --reveal-delay: 330ms; }
+
+  .hero-cta {
+    transition: transform 0.3s var(--ease-out-soft), background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hero-cta:hover {
+    transform: translateY(-3px);
+  }
+
+  .hero-cta:active {
+    transform: translateY(-1px) scale(0.985);
+  }
+
+  .hero-dot {
+    display: block;
+    height: 0.4rem;
+    width: 0.4rem;
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.45);
+    transition: background-color 0.3s ease, transform 0.3s var(--ease-out-soft);
+  }
+
+  .group:hover .hero-dot {
+    background: rgb(255 255 255 / 0.85);
+    transform: scale(1.2);
   }
 
   .page-header-image {
@@ -359,11 +460,6 @@
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
-}
-
-@keyframes hero-progress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
 }
 
 @keyframes page-header-image {

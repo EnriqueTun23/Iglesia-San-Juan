@@ -45,7 +45,11 @@ Rendered once by `RootLayout` for every route: skip link → `ScrollManager` →
 - **`RootLayout` is the single call site of `useLiturgicalTheme()`.** That hook paints the `--color-brand-*` CSS variables from `theme.json`. Don't call it anywhere else.
 - **`ScrollManager`** reacts to `pathname`/`hash`/`key` from `useLocation`: with a hash it waits one `requestAnimationFrame` then smooth-scrolls to the target, otherwise it jumps to the top instantly. React Router does not do this for an SPA, so anchor navigation (`/#contacto`, `/#horarios`) depends on it. Targets need `scroll-mt-*` to clear the sticky header.
 - **`SiteHeader` and `SiteFooter` call `useSite()` directly.** This is the deliberate exception to prop-drilling — the chrome is outside any page, so there is nothing to drill from. `SiteFooter` returns `null` until data arrives; the header renders with fallbacks (`site?.nav ?? []`, `'Tekax, Yucatán'`) so the shell never collapses.
-- **Header appearance is scroll-driven**: a passive scroll listener flips `scrolled` past 12px, switching the header from transparent-over-dark (`bg-brand-950`, inverted logo, light nav) to solid cream with blur. Every nav/CTA class pair is a ternary on `scrolled` — keep both branches in sync when restyling.
+- **The header is `fixed`, not `sticky`** — it floats over the page, so it takes no space in the flow. Anything that renders first on a route must reserve the 4.5rem (`h-18`) itself: `Hero` with `pt-24 md:pt-28`, `PageHeader` with `pt-28 md:pt-36`, `NotFoundPage`/`RouteErrorPage` with `pt-32`. A new full-bleed first section needs the same.
+- **Header appearance is scroll-driven**: a passive scroll listener flips `scrolled` past 12px. `solid = scrolled || open` is what every nav/CTA/logo ternary reads — a translucent dark bar (`bg-brand-950/75` + blur, logo forced white with `brightness-0 invert`) at the top, solid cream with blur once scrolled or while the mobile menu is open. Keep both branches in sync when restyling.
+- **Gold is the accent, not green**: the active nav link, its underline, the "Apoya nuestra misión" pill and the hero/`PageHeader` eyebrows all use `gold-400` (or `gold` on cream). `--color-gold-300/400/500` live in `@theme` next to the older `--color-gold`; they are deliberately outside the liturgical scale, so they do **not** change with `theme.json`.
+- **Desktop nav items can have submenus**: `NavLink.children` in `site.json` adds a caret and a hover/focus dropdown (icon + label + description per child). `openMenu` holds the open item's `to`; it opens on `mouseenter`/`focus`, closes on `mouseleave`, on blur outside the wrapper, on Escape and on any click inside. Hidden children get `tabIndex={-1}`. The mobile menu renders the same children as an indented list.
+- **`isNavItemActive(item)` now takes the item, not a string** — it wraps `isLinkActive(to)` and also lights the parent when any child matches.
 - **`isNavItemActive`** splits each nav `to` on `#` so anchor items only light up when both pathname and hash match, `/` only matches exactly, and section items also match their children via `startsWith`. The result drives `aria-current="page"` plus the underline. Changing nav matching means editing this one function.
 - **`site.logo.wordmark` is split on `\n`** into a small tracked line and a display line, in both header and footer. Keep the newline in `site.json`.
 - **The mobile menu locks `document.body.style.overflow`** in an effect keyed on the store's `mobileMenuOpen`. `GaleriaPage`'s lightbox does the same thing — if both can ever be open at once, that cleanup needs coordinating.
@@ -54,6 +58,8 @@ Rendered once by `RootLayout` for every route: skip link → `ScrollManager` →
 ## `home/` — two families of section
 
 `HomePage` composes these in a fixed order. Before changing it, note which family a section belongs to:
+
+`QuickAccess` is one white panel that overlaps the hero (`-mt-12 md:-mt-16`), not a grid of cards: the dividers are a `gap-px` grid over a `bg-line` background, so every cell paints its own `bg-surface`. Icons are bare gold strokes (`text-gold`, `strokeWidth={1.4}`), with no chip and no trailing arrow.
 
 **Prop-driven** — the page passes data down, from `home.json` or `site.json`: `Hero`, `QuickAccess`, `MassTimes`, `CommunitySection`, `OfficeHoursSection`, `FeatureGrid`, `ReflectionSection` + `CtaSection` (both exported from `ReflectionSection.tsx`), `ContactSection`.
 
@@ -65,15 +71,20 @@ Previews also own their own trimming and sorting: `NewsPreview` sorts by date de
 
 ### `Hero` specifics
 
-The most intricate component in the tree, built on `motion/react`:
+Built on **embla-carousel-react** plus the official `embla-carousel-autoplay` plugin; `motion/react` is used only for the `useReducedMotion` hook.
 
-- Autoplay is `INTERVAL = 35000`ms, via a `setTimeout` re-armed on every `index` change. It pauses on `mouseenter` and on `focus` within the section (the `onBlur` check uses `relatedTarget` so moving between controls doesn't resume early).
-- Drag-to-swipe: `drag="x"` with elastic constraints; `onDragEnd` advances past 56px of offset or 450 of velocity.
-- Parallax: `useScroll` on the section + `useTransform` to 70px of `y`, on a wrapper inset by `-inset-y-20` so the image never reveals an edge.
-- Slides cross-fade through `AnimatePresence` keyed on `slide.id`; copy animates with a `staggerChildren` variant tree keyed on the same id.
-- `reduceMotion` disables autoplay, drag, parallax and the scale animation — four separate guards.
-- The progress bar is CSS (`.hero-progress-bar`) restarted by `key={`${index}-${paused}`}` and paused through `animationPlayState`.
-- Only the first slide's image is `loading="eager"`.
+- The whole section *is* the carousel: the embla viewport is `absolute inset-0`, each slide is `flex-[0_0_100%] h-full` and carries its own image, gradients, grain and copy.
+- Copy layout follows the parish design: `eyebrow` in `gold-400` tracked uppercase (no pill), an `<h1>` whose optional `titleAccent` renders as a second line in gold italic, the quote in plain sans, a gold primary CTA and a white-outline secondary one.
+- Photos are real Wikimedia Commons pictures of the Tekax parish (`public/img/hero-{1,2,3}.jpg`, 1600px). Their CC licences require credit, so each slide carries a `credit` string rendered in the bottom control row — don't drop it when editing `home.json`.
+- Arrows appear at the section edges only from `xl` up, where the container leaves free margin; below that the same two buttons (`.hero-mini-arrow`) sit beside the dots so they never cover the copy.
+- Height is fixed and screen-relative — `h-[clamp(28rem,78svh,44rem)]` (`lg:clamp(32rem,80svh,50rem)`). It must stay bounded: the controls sit `absolute bottom-20`, so a section that grows with its content pushes them off screen. Copy is bottom-aligned (`justify-end`) with `pb-28 sm:pb-32` reserving the control strip, and the quote is `line-clamp-3`.
+- Autoplay is `AUTOPLAY_DELAY = 7000`ms with `stopOnMouseEnter` + `stopOnFocusIn` and `stopOnInteraction: false`, so it resumes after a drag or an arrow click.
+- Parallax is embla's own: the `scroll` event tweens each `.hero-parallax` layer by `diffToTarget * -tweenFactor * 100`%, with the `slideLooper.loopPoints` correction loop mode needs. The layer is `-inset-x-[14%]` so the translation never reveals an edge.
+- Progress is driven from JS — a `requestAnimationFrame` loop reads `autoplay.timeUntilNext()` and sets `scaleX` on `.hero-dot-fill`, the gold bar **inside the active dot**, which freezes by itself when the plugin pauses. There is no `@keyframes` for it any more.
+- Slide copy animates through CSS only: `.hero-slide[data-active='true'] .hero-slide-copy > *` transitions opacity/translate with a per-child `--reveal-delay`. `data-active` also drives the ken-burns scale on `.hero-slide-image`. The `mounted` flag delays the first `data-active` by one frame so the first slide animates in on load.
+- `reduceMotion` stops the autoplay plugin, clears the parallax transforms and skips the progress loop; drag and the controls keep working.
+- Non-selected slides get `aria-hidden` and `tabIndex={-1}` CTAs, so the duplicated `<h1>`s are outside the accessibility tree.
+- Only the first slide's image is `loading="eager"` / `fetchPriority="high"`.
 
 ## `news/`
 

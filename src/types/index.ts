@@ -9,6 +9,8 @@ export interface NavLink {
   to: string
   icon?: string
   description?: string
+  /** Submenu desplegable (solo el primer nivel se renderiza). */
+  children?: NavLink[]
 }
 
 export interface SocialLink {
@@ -103,10 +105,14 @@ export interface HeroSlide {
   id: string
   eyebrow: string
   title: string
+  /** Segunda linea del titulo, en cursiva dorada. */
+  titleAccent?: string
   quote: string
   cta: { label: string; to: string }
   image: string
   imageAlt: string
+  /** Credito de la fotografia (licencia Creative Commons). */
+  credit?: string
 }
 
 export interface QuickAccessItem {

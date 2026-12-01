@@ -8,31 +8,134 @@
     "wordmark": "PARROQUIA\nSAN JUAN BAUTISTA\nTEKAX, YUCATÁN"
   },
   "nav": [
-    { "label": "Inicio", "to": "/" },
-    { "label": "Nuestra parroquia", "to": "/#comunidad" },
-    { "label": "Calendario", "to": "/calendario" },
-    { "label": "Noticias", "to": "/noticias" },
-    { "label": "Vida parroquial", "to": "/vida-parroquial" },
-    { "label": "Contacto", "to": "/#contacto" }
+    {
+      "label": "Inicio",
+      "to": "/"
+    },
+    {
+      "label": "Nuestra parroquia",
+      "to": "/#comunidad",
+      "children": [
+        {
+          "label": "Nuestra comunidad",
+          "to": "/#comunidad",
+          "icon": "church",
+          "description": "Quiénes somos y cómo caminamos juntos."
+        },
+        {
+          "label": "Horarios y oficina",
+          "to": "/#horarios",
+          "icon": "clock",
+          "description": "Misas y atención en la oficina parroquial."
+        },
+        {
+          "label": "Ojita Parroquita",
+          "to": "/#revista",
+          "icon": "book",
+          "description": "Nuestra revista mensual."
+        },
+        {
+          "label": "Contacto",
+          "to": "/#contacto",
+          "icon": "mapPin",
+          "description": "Dónde encontrarnos y cómo escribirnos."
+        }
+      ]
+    },
+    {
+      "label": "Calendario",
+      "to": "/calendario"
+    },
+    {
+      "label": "Noticias",
+      "to": "/noticias"
+    },
+    {
+      "label": "Vida parroquial",
+      "to": "/vida-parroquial",
+      "children": [
+        {
+          "label": "Sacramentos",
+          "to": "/vida-parroquial/sacramentos",
+          "icon": "droplets",
+          "description": "Requisitos y pasos de cada sacramento."
+        },
+        {
+          "label": "Grupos y pastorales",
+          "to": "/vida-parroquial/grupos-y-pastorales",
+          "icon": "users",
+          "description": "Comunidades donde crecer en la fe."
+        },
+        {
+          "label": "Formación en la fe",
+          "to": "/vida-parroquial/formacion-en-la-fe",
+          "icon": "graduation",
+          "description": "Cursos, materiales y recursos."
+        },
+        {
+          "label": "Galería parroquial",
+          "to": "/vida-parroquial/galeria-parroquial",
+          "icon": "image",
+          "description": "Momentos de nuestra vida parroquial."
+        },
+        {
+          "label": "Apoya nuestra misión",
+          "to": "/vida-parroquial/apoya-nuestra-mision",
+          "icon": "handHeart",
+          "description": "Formas de sostener la parroquia."
+        }
+      ]
+    },
+    {
+      "label": "Contacto",
+      "to": "/#contacto"
+    }
   ],
   "footerNav": [
     {
       "title": "Explora",
       "links": [
-        { "label": "Inicio", "to": "/" },
-        { "label": "Noticias y avisos", "to": "/noticias" },
-        { "label": "Calendario", "to": "/calendario" },
-        { "label": "Sacramentos", "to": "/vida-parroquial/sacramentos" },
-        { "label": "Grupos y pastorales", "to": "/vida-parroquial/grupos-y-pastorales" },
-        { "label": "Formación en la fe", "to": "/vida-parroquial/formacion-en-la-fe" }
+        {
+          "label": "Inicio",
+          "to": "/"
+        },
+        {
+          "label": "Noticias y avisos",
+          "to": "/noticias"
+        },
+        {
+          "label": "Calendario",
+          "to": "/calendario"
+        },
+        {
+          "label": "Sacramentos",
+          "to": "/vida-parroquial/sacramentos"
+        },
+        {
+          "label": "Grupos y pastorales",
+          "to": "/vida-parroquial/grupos-y-pastorales"
+        },
+        {
+          "label": "Formación en la fe",
+          "to": "/vida-parroquial/formacion-en-la-fe"
+        }
       ]
     },
     {
       "title": "Vida parroquial",
       "links": [
-        { "label": "Galería parroquial", "to": "/vida-parroquial/galeria-parroquial" },
-        { "label": "Apoya nuestra misión", "to": "/vida-parroquial/apoya-nuestra-mision" },
-        { "label": "Boletín Ojita Parroquita", "to": "/#revista" }
+        {
+          "label": "Galería parroquial",
+          "to": "/vida-parroquial/galeria-parroquial"
+        },
+        {
+          "label": "Apoya nuestra misión",
+          "to": "/vida-parroquial/apoya-nuestra-mision"
+        },
+        {
+          "label": "Boletín Ojita Parroquita",
+          "to": "/#revista"
+        }
       ]
     }
   ],
@@ -53,10 +156,24 @@
   "officeHours": [
     {
       "label": "Lunes a viernes",
-      "hours": ["9:00 a.m. - 1:00 p.m.", "4:00 p.m. - 7:00 p.m."]
+      "hours": [
+        "9:00 a.m. - 1:00 p.m.",
+        "4:00 p.m. - 7:00 p.m."
+      ]
     },
-    { "label": "Sábado", "hours": ["9:00 a.m. - 1:00 p.m."] },
-    { "label": "Domingo", "hours": ["Cerrado"], "note": " excepto en horario de misas" }
+    {
+      "label": "Sábado",
+      "hours": [
+        "9:00 a.m. - 1:00 p.m."
+      ]
+    },
+    {
+      "label": "Domingo",
+      "hours": [
+        "Cerrado"
+      ],
+      "note": " excepto en horario de misas"
+    }
   ],
   "masses": [
     {
@@ -87,10 +204,26 @@
     }
   ],
   "social": [
-    { "label": "Facebook", "href": "https://facebook.com", "icon": "facebook" },
-    { "label": "Instagram", "href": "https://instagram.com", "icon": "instagram" },
-    { "label": "YouTube", "href": "https://youtube.com", "icon": "youtube" },
-    { "label": "WhatsApp", "href": "https://wa.me/529971234567", "icon": "whatsapp" }
+    {
+      "label": "Facebook",
+      "href": "https://facebook.com",
+      "icon": "facebook"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://instagram.com",
+      "icon": "instagram"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://youtube.com",
+      "icon": "youtube"
+    },
+    {
+      "label": "WhatsApp",
+      "href": "https://wa.me/529971234567",
+      "icon": "whatsapp"
+    }
   ],
   "copyright": "Parroquia San Juan Bautista, Tekax",
   "footerNote": "Sitio informativo de la comunidad parroquial.",

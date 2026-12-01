@@ -3,29 +3,44 @@
     {
       "id": "tiempo-ordinario",
       "eyebrow": "Tiempo ordinario",
-      "title": "Caminemos juntos en la vida de la Iglesia",
+      "title": "Caminemos juntos",
+      "titleAccent": "en la vida de la Iglesia",
       "quote": "“Con Jesús, anunciemos la esperanza en nuestra comunidad.”",
-      "cta": { "label": "Ver actividades de la comunidad", "to": "/calendario" },
-      "image": "/img/hero-1.svg",
-      "imageAlt": "Templo de San Juan Bautista al atardecer en Tekax, Yucatán"
+      "cta": {
+        "label": "Ver actividades de la comunidad",
+        "to": "/calendario"
+      },
+      "image": "/img/hero-1.jpg",
+      "imageAlt": "Fachada de la Parroquia de San Juan Bautista de Tekax adornada con papel picado",
+      "credit": "Foto: Bernard DUPONT (CC BY-SA 2.0)"
     },
     {
       "id": "oracion-comunidad",
       "eyebrow": "Oración en comunidad",
-      "title": "Con María, contemplemos el rostro de Cristo",
+      "title": "Con María, contemplemos",
+      "titleAccent": "el rostro de Cristo",
       "quote": "“El Santo Rosario nos reúne como comunidad para orar y caminar juntos.”",
-      "cta": { "label": "Conoce las actividades", "to": "/vida-parroquial/grupos-y-pastorales" },
-      "image": "/img/hero-2.svg",
-      "imageAlt": "Campanario de la parroquia iluminado durante la noche"
+      "cta": {
+        "label": "Conoce las actividades",
+        "to": "/vida-parroquial/grupos-y-pastorales"
+      },
+      "image": "/img/hero-2.jpg",
+      "imageAlt": "Campanas de bronce en la espadaña de un templo de Tekax",
+      "credit": "Foto: Donna Yates (CC BY-SA 4.0)"
     },
     {
       "id": "comunidad-parroquial",
       "eyebrow": "Comunidad parroquial",
-      "title": "Una parroquia que ora, sirve y acompaña",
+      "title": "Una parroquia que ora,",
+      "titleAccent": "sirve y acompaña",
       "quote": "“Encuentra un espacio para crecer, compartir y poner tus dones al servicio.”",
-      "cta": { "label": "Conoce nuestros grupos", "to": "/vida-parroquial" },
-      "image": "/img/hero-3.svg",
-      "imageAlt": "Fachada principal de la Parroquia San Juan Bautista"
+      "cta": {
+        "label": "Conoce nuestros grupos",
+        "to": "/vida-parroquial"
+      },
+      "image": "/img/hero-3.jpg",
+      "imageAlt": "Fachada principal de la Parroquia de San Juan Bautista de Tekax",
+      "credit": "Foto: Donna Yates (CC BY-SA 4.0)"
     }
   ],
   "quickAccess": [
@@ -79,19 +94,37 @@
     "body": "Somos una comunidad abierta a las familias de Tekax. Aquí puedes consultar celebraciones, actividades, sacramentos y espacios para crecer en la fe. Cada encuentro es una oportunidad para acercarnos más a Dios y a nuestros hermanos.",
     "image": "/img/community.svg",
     "imageAlt": "Templo parroquial de San Juan Bautista en Tekax",
-    "cta": { "label": "Conoce la vida parroquial", "to": "/vida-parroquial" },
+    "cta": {
+      "label": "Conoce la vida parroquial",
+      "to": "/vida-parroquial"
+    },
     "stats": [
-      { "value": "120", "label": "años de historia" },
-      { "value": "5", "label": "sacramentos" },
-      { "value": "6", "label": "grupos y pastorales" },
-      { "value": "4", "label": "misas por semana" }
+      {
+        "value": "120",
+        "label": "años de historia"
+      },
+      {
+        "value": "5",
+        "label": "sacramentos"
+      },
+      {
+        "value": "6",
+        "label": "grupos y pastorales"
+      },
+      {
+        "value": "4",
+        "label": "misas por semana"
+      }
     ]
   },
   "schedule": {
     "eyebrow": "Información útil",
     "title": "Todo lo que necesitas para participar",
     "body": "Horarios, publicaciones y actividades de nuestra comunidad en un mismo lugar.",
-    "cta": { "label": "Ver más información", "to": "/calendario" }
+    "cta": {
+      "label": "Ver más información",
+      "to": "/calendario"
+    }
   },
   "highlights": [
     {
@@ -131,7 +164,10 @@
     "description": "Entérate de las noticias, testimonios, actividades y más de nuestra comunidad parroquial.",
     "image": "/img/magazine.svg",
     "imageAlt": "Portada de la revista Ojita Parroquita",
-    "cta": { "label": "Leer en línea", "to": "/noticias" },
+    "cta": {
+      "label": "Leer en línea",
+      "to": "/noticias"
+    },
     "secondaryCta": {
       "label": "Solicitar PDF",
       "href": "mailto:parroquiasanjuan.tekax@gmail.com?subject=Solicitud%20de%20Ojita%20Parroquita"
@@ -182,6 +218,9 @@
     "id": "primera-visita",
     "title": "¿Es tu primera visita?",
     "body": "Hay un lugar para ti en nuestra comunidad",
-    "cta": { "label": "Descubre cómo participar", "to": "/vida-parroquial/grupos-y-pastorales" }
+    "cta": {
+      "label": "Descubre cómo participar",
+      "to": "/vida-parroquial/grupos-y-pastorales"
+    }
   }
 }

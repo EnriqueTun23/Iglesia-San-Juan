@@ -6,7 +6,7 @@ import { Icon } from '@/components/ui/Icon'
 /** 404 */
 export function NotFoundPage() {
   return (
-    <Container className="flex min-h-[70vh] flex-col items-center justify-center py-20 text-center">
+    <Container className="flex min-h-[70vh] flex-col items-center justify-center pt-32 pb-20 text-center">
       <span className="font-display text-7xl font-bold text-brand-200">404</span>
       <h1 className="mt-4 font-display text-3xl font-bold text-ink md:text-4xl">
         Esta página no existe
@@ -46,7 +46,7 @@ export function RouteErrorPage({
     error instanceof Error ? error.message : 'Ocurrió un error inesperado al cargar la página.'
 
   return (
-    <Container className="flex min-h-[70vh] flex-col items-center justify-center py-20 text-center">
+    <Container className="flex min-h-[70vh] flex-col items-center justify-center pt-32 pb-20 text-center">
       <span className="inline-flex size-16 items-center justify-center rounded-2xl bg-terracotta-soft text-terracotta">
         <Icon name="x" className="size-7" />
       </span>
