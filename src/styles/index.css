@@ -1,5 +1,14 @@
 @import 'tailwindcss';
 
+/* FullCalendar v7: el esqueleto (layout, todo `!important`) y el tema
+   `classic`, que se pinta con variables `--fc-classic-*`. Van en la capa
+   `base` para que las utilidades de Tailwind que `ParishCalendar` pasa por
+   `dayCellClass`, `dayHeaderClass`… ganen siempre en la cascada.
+   No se importa `themes/classic/palette.css`: la paleta del sitio está más
+   abajo, en «Calendario (FullCalendar)». */
+@import '@fullcalendar/react/skeleton.css' layer(base);
+@import '@fullcalendar/react/themes/classic/theme.css' layer(base);
+
 /* ==========================================================================
    Design tokens
    Toda la paleta vive aquí. Cambia un valor y el sitio entero se actualiza.
@@ -399,6 +408,58 @@
   .group:hover .hero-dot {
     background: rgb(255 255 255 / 0.85);
     transform: scale(1.2);
+  }
+
+  /* ------------------------------------------- Calendario (FullCalendar) --- */
+  /* Reemplaza a `themes/classic/palette.css`. Las variables van en `:root`
+     porque el popover de "+N más" se monta en un portal fuera del calendario,
+     así que no puede heredarlas de `.parish-calendar`.
+     Los `brand-*` son los del tema litúrgico: el calendario cambia de color
+     con `theme.json` sin tocar nada aquí. */
+  :root {
+    /* Botones internos (popover y enlaces del propio calendario; la barra
+       de navegación es nuestra, ver ParishCalendar). */
+    --fc-classic-button: var(--color-surface);
+    --fc-classic-button-border: var(--color-line-strong);
+    --fc-classic-button-strong: var(--color-brand-900);
+    --fc-classic-button-strong-border: var(--color-brand-950);
+    --fc-classic-button-outline: color-mix(in srgb, var(--color-brand-600) 45%, transparent);
+    --fc-classic-button-foreground: var(--color-ink);
+
+    /* Primario */
+    --fc-classic-primary: var(--color-brand-700);
+    --fc-classic-primary-foreground: var(--color-brand-50);
+
+    /* Contenido */
+    --fc-classic-event: var(--color-brand-600);
+    --fc-classic-event-contrast: #ffffff;
+    --fc-classic-background-event: var(--color-brand-400);
+    --fc-classic-background-event-opacity: 15%;
+    --fc-classic-background-event-foreground-opacity: 50%;
+    --fc-classic-highlight: color-mix(in srgb, var(--color-brand-200) 45%, transparent);
+    --fc-classic-today: color-mix(in srgb, var(--color-brand-100) 65%, transparent);
+    --fc-classic-now: var(--color-terracotta);
+    --fc-classic-small-dot-width: 6px;
+    --fc-classic-large-dot-width: 9px;
+
+    /* Fondos */
+    --fc-classic-background: var(--color-surface);
+    --fc-classic-faint: color-mix(in srgb, var(--color-cream) 60%, transparent);
+    --fc-classic-muted: color-mix(in srgb, var(--color-cream-deep) 75%, transparent);
+    --fc-classic-strong: var(--color-cream-deep);
+
+    /* Tinta */
+    --fc-classic-foreground: var(--color-ink);
+    --fc-classic-faint-foreground: var(--color-ink-faint);
+    --fc-classic-muted-foreground: var(--color-ink-muted);
+
+    /* Bordes */
+    --fc-classic-border: var(--color-line);
+    --fc-classic-strong-border: var(--color-line-strong);
+  }
+
+  .parish-calendar {
+    font-family: var(--font-sans);
   }
 
   .page-header-image {

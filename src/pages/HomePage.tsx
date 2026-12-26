@@ -46,7 +46,7 @@ export function HomePage() {
   return (
     <>
       <Hero slides={home.hero} />
-      <QuickAccess items={home.quickAccess} />
+      {/* <QuickAccess items={home.quickAccess} /> */}
 
       <MassTimes masses={site?.masses ?? []} />
 

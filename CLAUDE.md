@@ -76,9 +76,11 @@ Accessibility and reduced motion are already wired (skip link in `RootLayout`, `
 
 [src/lib/format.ts](src/lib/format.ts) implements Spanish formatting and recurrence expansion by hand — **no date library and no `Intl`**; month and weekday names are hardcoded arrays. Keep new date formatting there. (Two call sites bypass it with `toLocaleDateString('es-MX')`: `DayPanel` in `ParishCalendar.tsx` and the lightbox caption in `GaleriaPage.tsx`.)
 
-- Event timestamps in `events.json` are naive local strings (`2026-10-04T08:00:00`) parsed with `new Date` — local time, no timezone handling.
-- `expandEvents(events, rangeStart, rangeEnd)` expands `daily` / `weekly` / `monthly` recurrences into `Occurrence[]` within a window; `count` defaults to 200 when absent.
-- Weekday convention is mixed on purpose: `recurrence.weekdays` uses JS `getDay()` (0 = Sunday), while `startOfWeek` and `buildMonthGrid` are Monday-first (6×7 grid).
+The one exception is the calendar grid itself: `ParishCalendar` renders through **FullCalendar v7** (`@fullcalendar/react`), which formats the dates *inside* the grid with its own `es` locale and `temporal-polyfill`. Everything outside the grid — the month title, the day panel, news, galleries — still goes through `lib/format`. Don't add a second date library.
+
+- Event timestamps in `events.json` are naive local strings (`2026-10-04T08:00:00`) parsed with `new Date` — local time, no timezone handling. FullCalendar runs with its default `timeZone: 'local'`, so the two agree.
+- `expandEvents(events, rangeStart, rangeEnd)` expands `daily` / `weekly` / `monthly` recurrences into `Occurrence[]` within a window; `count` defaults to 200 when absent. FullCalendar never sees `recurrence` — it is handed already-expanded occurrences, so the JSON format stays ours.
+- Weekday convention is mixed on purpose: `recurrence.weekdays` uses JS `getDay()` (0 = Sunday), while `startOfWeek` and `buildMonthGrid` are Monday-first (6×7 grid). The FullCalendar `es` locale is Monday-first too (`dow: 1`).
 
 ### State
 

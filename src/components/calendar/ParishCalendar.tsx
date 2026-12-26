@@ -1,10 +1,23 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
+import FullCalendar, {
+  useCalendarController,
+  type DateClickInfo,
+  type DatesSetInfo,
+  type DayCellInfo,
+  type DayHeaderInfo,
+  type EventClickInfo,
+  type EventInput,
+} from '@fullcalendar/react'
+import dayGridPlugin from '@fullcalendar/react/daygrid'
+import listPlugin from '@fullcalendar/react/list'
+import interactionPlugin from '@fullcalendar/react/interaction'
+import classicThemePlugin from '@fullcalendar/react/themes/classic'
+import esLocale from '@fullcalendar/react/locales/es'
 
 import { Icon } from '@/components/ui/Icon'
 import { cn } from '@/lib/cn'
 import {
   addDays,
-  buildMonthGrid,
   expandEvents,
   formatMonthYear,
   formatRange,
@@ -18,7 +31,52 @@ import {
 import { useUiStore } from '@/stores/uiStore'
 import type { CalendarEvent, EventCategory } from '@/types'
 
+/** Encabezados lunes-primero, igual que `startOfWeek` y el locale `es`. */
 const WEEK_HEADERS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']
+
+/** Color de respaldo cuando la categoría del evento no existe en el JSON. */
+const CATEGORY_FALLBACK = '#2c7c40'
+
+/** Vistas de FullCalendar que usa el sitio. */
+const MONTH_VIEW = 'dayGridMonth'
+const AGENDA_VIEW = 'listMonth'
+
+/* Referencias estables: FullCalendar re-diffea sus opciones en cada render,
+   así que nada de esto se construye dentro del componente. */
+const PLUGINS = [dayGridPlugin, listPlugin, interactionPlugin, classicThemePlugin]
+
+/** Encabezado de columna: nuestro texto, no el del locale. */
+const dayHeaderContent = (info: DayHeaderInfo) => WEEK_HEADERS[(info.date.getDay() + 6) % 7]
+
+const moreLinkText = (count: number) => `+${count} más`
+
+const noEventsContent = () => (
+  <div className="px-6 py-14 text-center">
+    <p className="font-display text-xl text-ink">No hay actividades este mes</p>
+    <p className="mt-2 text-sm text-ink-muted">Prueba con otro mes o cambia los filtros.</p>
+  </div>
+)
+
+/** Ventana visible reportada por FullCalendar en `datesSet`. */
+interface VisibleRange {
+  /** Primer día pintado en la rejilla (puede ser del mes anterior). */
+  activeStart: Date
+  /** Límite exclusivo del último día pintado. */
+  activeEnd: Date
+  /** Primer día del mes al que pertenece la vista (para el título). */
+  monthStart: Date
+}
+
+function currentMonthRange(): VisibleRange {
+  const now = new Date()
+  const monthStart = new Date(now.getFullYear(), now.getMonth(), 1)
+  const activeStart = startOfWeek(monthStart)
+  return { monthStart, activeStart, activeEnd: addDays(activeStart, 42) }
+}
+
+function dayKey(date: Date) {
+  return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`
+}
 
 interface ParishCalendarProps {
   events: CalendarEvent[]
@@ -29,8 +87,12 @@ interface ParishCalendarProps {
 }
 
 /**
- * Calendario parroquial con vista de mes y vista de agenda.
- * Los eventos recurrentes se expanden desde el JSON (ver `expandEvents`).
+ * Calendario parroquial con vista de mes y vista de agenda, montado sobre
+ * `@fullcalendar/react` (v7: los plugins viven en subrutas del mismo paquete).
+ *
+ * FullCalendar no conoce el formato de recurrencia de `events.json`, así que
+ * los eventos recurrentes se siguen expandiendo con `expandEvents` para la
+ * ventana que la propia vista reporta en `datesSet`.
  */
 export function ParishCalendar({
   events,
@@ -40,11 +102,14 @@ export function ParishCalendar({
 }: ParishCalendarProps) {
   const view = useUiStore((state) => state.calendarView)
   const setView = useUiStore((state) => state.setCalendarView)
+  const controller = useCalendarController()
 
-  const [month, setMonth] = useState(() => {
-    const now = new Date()
-    return new Date(now.getFullYear(), now.getMonth(), 1)
-  })
+  // La vista inicial se fija al montar: después solo cambia por el controller,
+  // así `initialView` nunca se vuelve una prop que FullCalendar deba reconciliar.
+  const [initialView] = useState(() =>
+    !compact && view === 'agenda' ? AGENDA_VIEW : MONTH_VIEW,
+  )
+  const [range, setRange] = useState<VisibleRange>(currentMonthRange)
   const [selectedDay, setSelectedDay] = useState<Date | null>(null)
   const [activeCategories, setActiveCategories] = useState<string[]>(() =>
     categories.map((category) => category.id),
@@ -60,22 +125,28 @@ export function ParishCalendar({
     [events, activeCategories],
   )
 
-  const occurrences = useMemo(() => {
-    const from = startOfWeek(new Date(month.getFullYear(), month.getMonth(), 1))
-    const to = addDays(from, 41)
-    return expandEvents(visibleEvents, from, to)
-  }, [visibleEvents, month])
+  const occurrences = useMemo(
+    () => expandEvents(visibleEvents, range.activeStart, range.activeEnd),
+    [visibleEvents, range.activeStart, range.activeEnd],
+  )
 
   const byDay = useMemo(() => groupByDay(occurrences), [occurrences])
 
-  const monthOccurrences = useMemo(
+  const calendarEvents = useMemo<EventInput[]>(
     () =>
-      occurrences.filter(
-        (occurrence) =>
-          occurrence.start.getMonth() === month.getMonth() &&
-          occurrence.start.getFullYear() === month.getFullYear(),
-      ),
-    [occurrences, month],
+      occurrences.map((occurrence) => ({
+        id: occurrence.id,
+        title: occurrence.event.title,
+        start: occurrence.start,
+        end: occurrence.end,
+        allDay: occurrence.event.allDay ?? false,
+        // Los colores de categoría son hex crudos del JSON: no siguen el tema
+        // litúrgico a propósito, cada categoría necesita un color estable.
+        color: colorByCategory.get(occurrence.event.category) ?? CATEGORY_FALLBACK,
+        contrastColor: '#ffffff',
+        extendedProps: { occurrence },
+      })),
+    [occurrences, colorByCategory],
   )
 
   const toggleCategory = (id: string) => {
@@ -84,24 +155,60 @@ export function ParishCalendar({
     )
   }
 
-  const goToMonth = (amount: number) => {
-    setMonth((current) => new Date(current.getFullYear(), current.getMonth() + amount, 1))
+  const goToMonth = (direction: 'prev' | 'next') => {
+    if (direction === 'prev') controller.prev()
+    else controller.next()
     setSelectedDay(null)
   }
 
   const goToToday = () => {
-    const now = new Date()
-    setMonth(new Date(now.getFullYear(), now.getMonth(), 1))
-    setSelectedDay(startOfDay(now))
+    controller.today()
+    setSelectedDay(startOfDay(new Date()))
   }
 
-  const grid = useMemo(() => buildMonthGrid(month), [month])
+  const changeView = (next: 'month' | 'agenda') => {
+    setView(next)
+    controller.changeView(next === 'agenda' ? AGENDA_VIEW : MONTH_VIEW)
+  }
 
-  const dayOccurrences = selectedDay
-    ? (byDay.get(
-        `${selectedDay.getFullYear()}-${selectedDay.getMonth()}-${selectedDay.getDate()}`,
-      ) ?? [])
-    : []
+  const handleDatesSet = useCallback((info: DatesSetInfo) => {
+    const next: VisibleRange = {
+      activeStart: info.start,
+      activeEnd: info.end,
+      monthStart: info.view.currentStart,
+    }
+    setRange((current) =>
+      current.activeStart.getTime() === next.activeStart.getTime() &&
+      current.activeEnd.getTime() === next.activeEnd.getTime() &&
+      current.monthStart.getTime() === next.monthStart.getTime()
+        ? current
+        : next,
+    )
+  }, [])
+
+  const handleDateClick = useCallback((info: DateClickInfo) => {
+    setSelectedDay(startOfDay(info.date))
+  }, [])
+
+  const handleEventClick = useCallback((info: EventClickInfo) => {
+    if (info.event.start) setSelectedDay(startOfDay(info.event.start))
+  }, [])
+
+  const dayCellClass = useCallback(
+    (info: DayCellInfo) =>
+      selectedDay && isSameDay(info.date, selectedDay) ? 'bg-brand-100/70' : undefined,
+    [selectedDay],
+  )
+
+  const dayHeaderClass = useCallback((info: DayHeaderInfo) => {
+    const weekend = info.date.getDay() === 0 || info.date.getDay() === 6
+    return cn(
+      'text-xs font-bold tracking-[0.12em] uppercase',
+      weekend ? 'text-brand-600' : 'text-ink-muted',
+    )
+  }, [])
+
+  const dayOccurrences = selectedDay ? (byDay.get(dayKey(selectedDay)) ?? []) : []
 
   return (
     <div className={cn('space-y-6', className)}>
@@ -110,18 +217,18 @@ export function ParishCalendar({
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => goToMonth(-1)}
+            onClick={() => goToMonth('prev')}
             aria-label="Mes anterior"
             className="inline-flex size-10 items-center justify-center rounded-full border border-line-strong bg-surface text-ink-soft transition-colors hover:border-brand-400 hover:text-brand-800"
           >
             <Icon name="chevronLeft" className="size-4" />
           </button>
           <h3 className="min-w-44 text-center font-display text-xl font-bold text-ink md:text-2xl">
-            {formatMonthYear(month)}
+            {formatMonthYear(range.monthStart)}
           </h3>
           <button
             type="button"
-            onClick={() => goToMonth(1)}
+            onClick={() => goToMonth('next')}
             aria-label="Mes siguiente"
             className="inline-flex size-10 items-center justify-center rounded-full border border-line-strong bg-surface text-ink-soft transition-colors hover:border-brand-400 hover:text-brand-800"
           >
@@ -151,7 +258,7 @@ export function ParishCalendar({
               <button
                 key={option.id}
                 type="button"
-                onClick={() => setView(option.id)}
+                onClick={() => changeView(option.id)}
                 aria-pressed={view === option.id}
                 className={cn(
                   'rounded-full px-5 py-2 text-sm font-semibold transition-colors',
@@ -197,221 +304,37 @@ export function ParishCalendar({
         })}
       </div>
 
-      {view === 'month' || compact ? (
-        <MonthView
-          grid={grid}
-          month={month}
-          byDay={byDay}
-          selectedDay={selectedDay}
-          onSelect={setSelectedDay}
-          colorByCategory={colorByCategory}
-          compact={compact}
+      <div className="parish-calendar overflow-hidden rounded-2xl border border-line bg-surface">
+        <FullCalendar
+          controller={controller}
+          plugins={PLUGINS}
+          initialView={initialView}
+          locale={esLocale}
+          height="auto"
+          tableHeaderSticky={false}
+          headerToolbar={false}
+          events={calendarEvents}
+          datesSet={handleDatesSet}
+          dateClick={compact ? undefined : handleDateClick}
+          eventClick={compact ? undefined : handleEventClick}
+          dayCellClass={compact ? undefined : dayCellClass}
+          dayHeaderClass={dayHeaderClass}
+          dayHeaderContent={dayHeaderContent}
+          eventDisplay={compact ? 'list-item' : 'block'}
+          dayMaxEvents={compact ? 2 : 3}
+          moreLinkText={moreLinkText}
+          noEventsContent={noEventsContent}
         />
-      ) : (
-        <AgendaView occurrences={monthOccurrences} colorByCategory={colorByCategory} />
-      )}
+      </div>
 
       {/* Detalle del dia seleccionado */}
-      {view === 'month' && !compact && selectedDay ? (
+      {!compact && view === 'month' && selectedDay ? (
         <DayPanel
           date={selectedDay}
           occurrences={dayOccurrences}
           colorByCategory={colorByCategory}
         />
       ) : null}
-    </div>
-  )
-}
-
-interface MonthViewProps {
-  grid: Date[]
-  month: Date
-  byDay: Map<string, Occurrence[]>
-  selectedDay: Date | null
-  onSelect: (date: Date) => void
-  colorByCategory: Map<string, string>
-  compact: boolean
-}
-
-function MonthView({
-  grid,
-  month,
-  byDay,
-  selectedDay,
-  onSelect,
-  colorByCategory,
-  compact,
-}: MonthViewProps) {
-  const today = new Date()
-
-  return (
-    <div className="overflow-hidden rounded-2xl border border-line bg-surface">
-      <div className="grid grid-cols-7 border-b border-line bg-cream-deep/60">
-        {WEEK_HEADERS.map((day, index) => (
-          <div
-            key={day}
-            className={cn(
-              'py-3 text-center text-xs font-bold tracking-[0.12em] uppercase',
-              index >= 5 ? 'text-brand-600' : 'text-ink-muted',
-            )}
-          >
-            {day}
-          </div>
-        ))}
-      </div>
-
-      <div className="grid grid-cols-7">
-        {grid.map((date) => {
-          const key = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`
-          const dayEvents = byDay.get(key) ?? []
-          const outside = date.getMonth() !== month.getMonth()
-          const isToday = isSameDay(date, today)
-          const isSelected = selectedDay ? isSameDay(date, selectedDay) : false
-
-          return (
-            <button
-              key={key}
-              type="button"
-              onClick={() => onSelect(date)}
-              aria-label={`${date.getDate()} de ${WEEKDAY_NAMES[date.getDay()]}${dayEvents.length ? `, ${dayEvents.length} actividades` : ''}`}
-              aria-pressed={isSelected}
-              className={cn(
-                'flex min-h-16 flex-col items-start gap-1.5 border-r border-b border-line px-2 py-2 text-left transition-colors sm:min-h-24 sm:px-3',
-                'last:border-r-0 [&:nth-child(7n)]:border-r-0',
-                outside && 'bg-cream/45 text-ink-faint',
-                isToday && 'bg-brand-50',
-                isSelected && 'bg-brand-100',
-                'hover:bg-brand-50',
-              )}
-            >
-              <span
-                className={cn(
-                  'inline-flex size-7 items-center justify-center rounded-full text-sm font-semibold',
-                  isToday
-                    ? 'bg-brand-900 text-brand-50'
-                    : isSelected
-                      ? 'text-brand-900'
-                      : 'text-ink',
-                )}
-              >
-                {date.getDate()}
-              </span>
-
-              {dayEvents.length ? (
-                compact ? (
-                  <span className="flex flex-wrap gap-1">
-                    {dayEvents.slice(0, 4).map((occurrence) => (
-                      <span
-                        key={occurrence.id}
-                        className="size-1.5 rounded-full"
-                        style={{
-                          backgroundColor:
-                            colorByCategory.get(occurrence.event.category) ?? '#2c7c40',
-                        }}
-                      />
-                    ))}
-                  </span>
-                ) : (
-                  <span className="hidden w-full space-y-1 sm:block">
-                    {dayEvents.slice(0, 2).map((occurrence) => (
-                      <span
-                        key={occurrence.id}
-                        className="block truncate rounded-md px-1.5 py-0.5 text-[0.68rem] font-semibold text-white"
-                        style={{
-                          backgroundColor:
-                            colorByCategory.get(occurrence.event.category) ?? '#2c7c40',
-                        }}
-                      >
-                        {occurrence.event.title}
-                      </span>
-                    ))}
-                    {dayEvents.length > 2 ? (
-                      <span className="block px-1 text-[0.68rem] font-medium text-ink-muted">
-                        +{dayEvents.length - 2} más
-                      </span>
-                    ) : null}
-                  </span>
-                )
-              ) : null}
-            </button>
-          )
-        })}
-      </div>
-    </div>
-  )
-}
-
-interface AgendaViewProps {
-  occurrences: Occurrence[]
-  colorByCategory: Map<string, string>
-}
-
-function AgendaView({ occurrences, colorByCategory }: AgendaViewProps) {
-  const groups = useMemo(() => {
-    const map = new Map<string, Occurrence[]>()
-    for (const occurrence of occurrences) {
-      const key = occurrence.start.toDateString()
-      const bucket = map.get(key)
-      if (bucket) bucket.push(occurrence)
-      else map.set(key, [occurrence])
-    }
-    return [...map.entries()]
-  }, [occurrences])
-
-  if (!groups.length) {
-    return (
-      <div className="rounded-2xl border border-dashed border-line-strong bg-surface px-6 py-16 text-center">
-        <p className="font-display text-xl text-ink">No hay actividades este mes</p>
-        <p className="mt-2 text-sm text-ink-muted">Prueba con otro mes o cambia los filtros.</p>
-      </div>
-    )
-  }
-
-  return (
-    <div className="space-y-6">
-      {groups.map(([key, dayEvents]) => {
-        const date = dayEvents[0].start
-        return (
-          <section key={key} className="rounded-2xl border border-line bg-surface p-5 md:p-6">
-            <h4 className="flex items-baseline gap-3 font-display text-lg font-bold text-ink">
-              <span className="text-brand-700">{date.getDate()}</span>
-              <span className="text-base font-medium text-ink-muted capitalize">
-                {WEEKDAY_NAMES[date.getDay()]} de {date.getMonth() + 1}
-              </span>
-            </h4>
-            <ul className="mt-4 space-y-3">
-              {dayEvents.map((occurrence) => (
-                <li
-                  key={occurrence.id}
-                  className="flex gap-4 border-l-2 pl-4"
-                  style={{
-                    borderColor:
-                      colorByCategory.get(occurrence.event.category) ?? '#2c7c40',
-                  }}
-                >
-                  <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-ink">{occurrence.event.title}</p>
-                    {occurrence.event.description ? (
-                      <p className="mt-0.5 text-sm text-ink-muted">
-                        {occurrence.event.description}
-                      </p>
-                    ) : null}
-                    <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-faint">
-                      {formatRange(occurrence.start.toISOString(), occurrence.end.toISOString())}
-                      {occurrence.event.location ? (
-                        <span className="inline-flex items-center gap-1">
-                          <Icon name="mapPin" className="size-3.5" />
-                          {occurrence.event.location}
-                        </span>
-                      ) : null}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )
-      })}
     </div>
   )
 }
@@ -447,7 +370,7 @@ function DayPanel({
                 className="mt-1 size-3 shrink-0 rounded-full"
                 style={{
                   backgroundColor:
-                    colorByCategory.get(occurrence.event.category) ?? '#2c7c40',
+                    colorByCategory.get(occurrence.event.category) ?? CATEGORY_FALLBACK,
                 }}
               />
               <div className="min-w-0">

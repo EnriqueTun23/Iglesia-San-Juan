@@ -94,12 +94,26 @@ Built on **embla-carousel-react** plus the official `embla-carousel-autoplay` pl
 
 ## `calendar/`
 
-`ParishCalendar.tsx` holds the public component plus three file-local subcomponents (`MonthView`, `AgendaView`, `DayPanel`) — keep them in this file; they aren't used elsewhere.
+`ParishCalendar.tsx` is the one calendar in the app — `CalendarPage` and the homepage `CalendarPreview` (via `compact`) both render it, so a change here shows up in both places. The grid itself is **FullCalendar v7** (`@fullcalendar/react`); the file keeps one local subcomponent, `DayPanel`.
 
-- **State split:** the month/agenda toggle lives in `uiStore` (persisted across visits), while `month`, `selectedDay` and `activeCategories` are local `useState`. Category filters start with everything enabled and are component-local on purpose — they don't survive navigation.
-- **Occurrences are computed per visible window**, not globally: the range is `startOfWeek(first of month)` + 41 days, fed to `expandEvents`, then bucketed by `groupByDay`. Every derived value is memoized; `month` changing recomputes the chain. `monthOccurrences` (agenda view) additionally drops the leading/trailing days from adjacent months.
-- **Category colors are raw hex from `events.json`**, applied through inline `style` with a hardcoded `'#2c7c40'` fallback. This is the one place color does **not** follow the liturgical theme — intentional, since each category needs a stable, distinguishable color. Don't convert these to `brand-*` classes.
-- **`compact`** (used by `CalendarPreview`) forces month view, hides the view switcher and the day detail panel, and renders dots instead of event chips.
-- **Week headers are Monday-first** (`WEEK_HEADERS`), matching `startOfWeek`/`buildMonthGrid`, while `recurrence.weekdays` in JSON is Sunday-first. The grid is always 42 cells; cells outside the month are dimmed, and `[&:nth-child(7n)]:border-r-0` trims the right border.
-- Day cells are `<button>`s with a composed `aria-label` ("15 de martes, 3 actividades"). Keep them focusable buttons, not divs.
-- `DayPanel` formats its month name with `toLocaleDateString('es-MX')` — the only `Intl` use in this folder. Everything else goes through `lib/format`; prefer that.
+### FullCalendar v7 specifics
+
+- **Everything ships from the one package.** In v7 the plugins are subpaths: `@fullcalendar/react/daygrid`, `/list`, `/interaction`, `/themes/classic`, `/locales/es`. There is no `@fullcalendar/core`, `@fullcalendar/daygrid` etc. to install (those are v6), and `temporal-polyfill` is a required peer dependency that the library imports itself.
+- **Two views:** `dayGridMonth` and `listMonth` (the agenda). The store's `'month' | 'agenda'` maps onto those two names.
+- **The view name is fixed at mount.** `initialView` is read once into `useState`, and every later switch goes through `controller.changeView()`. Don't turn `initialView` into a live prop — FullCalendar does not reconcile it.
+- **The toolbar is ours, not FullCalendar's** (`headerToolbar={false}`): the prev/next/Hoy pills and the month title are the same markup as before, driving `useCalendarController()` (`prev()`, `next()`, `today()`, `changeView()`). The title comes from `formatMonthYear(range.monthStart)`, so the Spanish month names stay in `lib/format`.
+- **Styling is CSS variables plus class hooks, never internal selectors.** The theme's own class names are hashed (`.fc-classic-n5m`), so they can't be targeted. Colors come from the `--fc-classic-*` palette under *Calendario (FullCalendar)* in [styles/index.css](../styles/index.css) — our own block, mapped onto the site tokens, replacing the shipped `themes/classic/palette.css`. It sits on `:root` because the "+N más" popover renders in a portal. Everything else goes through the per-part options (`dayCellClass`, `dayHeaderClass`, `dayHeaderContent`, `noEventsContent`, `moreLinkText`). `skeleton.css` and `theme.css` are imported in that stylesheet inside `layer(base)` so Tailwind utilities passed through those hooks win the cascade.
+- Weekday headers still come from the local `WEEK_HEADERS` array via `dayHeaderContent`, not from the locale, so they read `Lun … Dom` with the parish's capitalisation. The `es` locale is Monday-first (`dow: 1`), matching `startOfWeek`.
+
+### What stayed the same
+
+- **State split:** the month/agenda toggle lives in `uiStore` (persisted across visits), while `selectedDay` and `activeCategories` are local `useState`. Category filters start with everything enabled and are component-local on purpose — they don't survive navigation.
+- **Occurrences are computed per visible window**, not globally — but the window now comes *from* FullCalendar: `datesSet` reports `start`/`end`/`view.currentStart`, which land in `range` state and feed `expandEvents` + `groupByDay`. The initial `range` is the current month, so the first paint has events before `datesSet` ever fires. The setter compares the three timestamps and returns the previous object when nothing moved, which is what keeps `datesSet` from looping.
+- **Recurrence is still ours.** FullCalendar never sees `recurrence`; it receives expanded `Occurrence`s as `EventInput[]`, each carrying its `occurrence` in `extendedProps`. Adding a recurrence rule means editing `expandEvents`, not reaching for FullCalendar's own recurrence or an rrule plugin.
+- **Category colors are raw hex from `events.json`**, now passed as the per-event `color` (plus `contrastColor: '#ffffff'`), with the same hardcoded `'#2c7c40'` fallback. This is the one place color does **not** follow the liturgical theme — intentional, since each category needs a stable, distinguishable color. Don't convert these to `brand-*` classes.
+- **`compact`** (used by `CalendarPreview`) forces month view, hides the view switcher and the day panel, and makes the grid read-only: no `dateClick`, no `eventClick`, `eventDisplay: 'list-item'` and `dayMaxEvents: 2` for a lighter preview.
+- `DayPanel` formats its month name with `toLocaleDateString('es-MX')` — the only `Intl` use in our own code here. Everything else goes through `lib/format`; prefer that.
+
+### Accessibility note
+
+Day cells are FullCalendar's divs now, not the old focusable `<button>`s, so picking a day with the keyboard no longer works for *empty* days. Events are rendered `role="button" tabIndex={0}`, and `eventClick` selects that event's day, so every day that has something on it is still reachable and still opens `DayPanel`. If you need empty days keyboard-selectable again, do it with FullCalendar's hooks (`dayCellClass` / `dayCellTopContent`) rather than wrapping cells in buttons.
